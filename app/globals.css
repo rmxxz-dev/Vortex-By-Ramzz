@@ -275,3 +275,38 @@
 .owner-role{display:inline-block;padding:4px 8px;border-radius:20px;background:#ffffff0d;color:#bdb4ce;font-size:8px;text-transform:uppercase}.owner-role.owner{background:#8b5cf633;color:#d5baff}.owner-role.admin{background:#367dc833;color:#a9d6ff}
 .owner-error{padding:12px;border:1px solid #d76b7a55;border-radius:8px;color:#ffb7c1;font-size:10px}
 @media(max-width:650px){.owner-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.owner-head{align-items:flex-start;flex-direction:column}.owner-table th,.owner-table td{padding:11px 12px}}
+
+
+/* VORTEX announcements */
+.owner-notice{margin:12px 0;padding:12px 15px;border:1px solid rgba(70,210,150,.3);border-radius:12px;color:#8be3b5;background:rgba(35,160,100,.08);font-size:13px}
+.owner-announcements{margin-top:24px;padding:22px;border:1px solid rgba(170,130,255,.2);border-radius:20px;background:rgba(18,15,31,.72)}
+.owner-announcements .owner-table-title h3{display:flex;align-items:center;gap:9px}
+.owner-announcement-form{display:grid;gap:13px;margin:20px 0}
+.owner-announcement-form label{display:grid;gap:7px;color:#c9c1dc;font-size:13px}
+.owner-announcement-form input,.owner-announcement-form textarea{width:100%;padding:12px 14px;border:1px solid rgba(190,170,230,.2);border-radius:11px;background:#100d1b;color:#fff;font:inherit;outline:none;resize:vertical}
+.owner-announcement-form input:focus,.owner-announcement-form textarea:focus{border-color:#a78bfa}
+.owner-announcement-form button{justify-self:start;display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border:0;border-radius:10px;background:linear-gradient(110deg,#7c3aed,#4f46e5);color:#fff;font-weight:700;cursor:pointer}
+.owner-announcement-form button:disabled{opacity:.5;cursor:not-allowed}
+.owner-announcement-list{display:grid;gap:10px}
+.owner-announcement-list article{position:relative;padding:15px;border:1px solid rgba(190,170,230,.14);border-radius:13px;background:rgba(255,255,255,.025)}
+.owner-announcement-list article>div{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.owner-announcement-list strong{color:#fff;font-size:14px}
+.owner-announcement-list small{color:#8d849f;font-size:11px}
+.owner-announcement-list p{margin:9px 0 0;color:#c3bbd2;font-size:13px;line-height:1.65;white-space:pre-wrap}
+.owner-announcement-list article>button{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:6px 9px;border:1px solid rgba(255,100,120,.25);border-radius:8px;background:transparent;color:#ff9ba8;font-size:11px;cursor:pointer}
+.owner-empty{color:#938aa5;font-size:13px}
+.member-announcements{padding-top:45px;padding-bottom:45px}
+.member-announcements-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:15px 0 20px}
+.member-announcements-head>div{display:flex;align-items:center;gap:14px}
+.member-announcements-head h2{margin:0;font-size:clamp(23px,4vw,34px);color:#fff}
+.member-announcements-head h2 span{color:#a78bfa}
+.member-announcements-head p{margin:6px 0 0;color:#9b93aa;font-size:13px}
+.member-announcements-head>span{color:#b8a4fa;font-size:10px;letter-spacing:1.5px}
+.member-bell{width:44px;height:44px;display:grid;place-items:center;border:1px solid rgba(167,139,250,.3);border-radius:13px;background:rgba(124,58,237,.12);color:#c4b5fd}
+.member-announcements-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.member-announcements-list article{padding:17px;border:1px solid rgba(167,139,250,.18);border-radius:15px;background:rgba(20,16,34,.72)}
+.member-announcement-meta{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.member-announcement-meta strong{color:#fff;font-size:14px}
+.member-announcement-meta small{display:flex;align-items:center;gap:5px;color:#89819a;font-size:10px;white-space:nowrap}
+.member-announcements-list article p{margin:12px 0 0;color:#bcb4ca;font-size:13px;line-height:1.7;white-space:pre-wrap}
+@media(max-width:680px){.member-announcements-list{grid-template-columns:1fr}.owner-announcements{padding:15px}.owner-announcement-list article>div{align-items:flex-start;flex-direction:column;gap:5px}.member-announcement-meta{flex-direction:column;gap:6px}}
