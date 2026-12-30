@@ -248,3 +248,9 @@
 .account-signed h3{margin-top:10px}.account-signed p{color:#e4d9f5;font-size:12px}.account-signed small{display:block;color:#938aa4;font-size:10px;overflow-wrap:anywhere}
 .account-signed .account-submit{margin-top:25px}
 @media(max-width:700px){.account-layout{grid-template-columns:1fr;gap:24px}.account-copy h2{font-size:34px}.account-card{padding:20px}.account-section{padding-bottom:105px}}
+
+
+.account-role{display:inline-block;margin:13px auto;padding:6px 10px;border:1px solid #a47aff55;border-radius:20px;color:#cbb5ff;font-size:9px;letter-spacing:1.4px}
+.account-profile-form{display:flex;flex-direction:column;gap:8px;margin:18px 0 12px;text-align:left}
+.account-profile-form>label{color:#c9c1d7;font-size:10px;font-weight:700}
+.account-profile-form .account-submit{margin-top:4px}
