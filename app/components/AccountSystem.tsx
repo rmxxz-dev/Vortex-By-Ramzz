@@ -111,7 +111,7 @@ export default function AccountSystem() {
                     {profile?.avatar_url ? <img src={profile.avatar_url} alt="Foto profil" /> : <UserRound size={30}/>}
                   </div>
                   <div className="vortex-member-identity">
-                    <small>MEMBER</small>
+                    <small>{(profile?.role || "member").toUpperCase()} ACCOUNT</small>
                     <strong>{profile?.username || session.user.user_metadata?.username || "VORTEX Member"}</strong>
                     <span>{session.user.email}</span>
                   </div>
@@ -120,6 +120,7 @@ export default function AccountSystem() {
                   <div><small>MEMBER ID</small><strong>{session.user.id.slice(0, 8).toUpperCase()}</strong></div>
                   <div><small>STATUS</small><strong className={profile?.premium_until && new Date(profile.premium_until).getTime() > Date.now() ? "premium-active" : ""}>{profile?.premium_until && new Date(profile.premium_until).getTime() > Date.now() ? "PREMIUM" : "FREE MEMBER"}</strong></div>
                 </div>
+                {profile?.premium_until && new Date(profile.premium_until).getTime() > Date.now() && <div className="vortex-member-validity">Premium aktif sampai {new Date(profile.premium_until).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })}</div>}
                 <div className="vortex-member-card-bottom"><span>PLAY. TRADE. CREATE. EXPLORE.</span><span>BY RAMZZ</span></div>
               </div>
               <span className="account-kicker">VORTEX ACCOUNT ACTIVE</span>
