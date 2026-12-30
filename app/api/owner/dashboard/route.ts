@@ -28,8 +28,12 @@ export async function GET(request: NextRequest) {
     .eq("id", authData.user.id)
     .maybeSingle();
 
-  if (profileError || requester?.role !== "owner") {
-    return NextResponse.json({ error: "Akses khusus Owner." }, { status: 403 });
+  if (profileError) {
+    return NextResponse.json({ error: "Profil akun tidak dapat diverifikasi. Periksa tabel public.profiles." }, { status: 500 });
+  }
+
+  if (requester?.role !== "owner") {
+    return NextResponse.json({ error: `Role akun saat ini: ${requester?.role || "belum ada"}. Dashboard hanya untuk role owner.` }, { status: 403 });
   }
 
   const [all, owners, admins, members, recent] = await Promise.all([
