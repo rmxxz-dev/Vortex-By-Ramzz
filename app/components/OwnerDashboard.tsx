@@ -13,6 +13,7 @@ type PremiumOrder = { id: string; user_id: string; username: string; email: stri
 
 export default function OwnerDashboard() {
   const [visible, setVisible] = useState(false);
+  const [checkingRole, setCheckingRole] = useState(true);
   const [data, setData] = useState<DashboardData | null>(null);
   const [announcements, setAnnouncements] = useState<Announcement[]>([]);
   const [premiumOrders, setPremiumOrders] = useState<PremiumOrder[]>([]);
@@ -25,17 +26,25 @@ export default function OwnerDashboard() {
   const [notice, setNotice] = useState("");
 
   const load = useCallback(async () => {
+    setCheckingRole(true);
     const { data: sessionData } = await supabase.auth.getSession();
     const token = sessionData.session?.access_token;
-    if (!token) { setVisible(false); setData(null); return; }
+    if (!token || !sessionData.session?.user?.id) { setVisible(false); setData(null); setCheckingRole(false); return; }
     setLoading(true); setError("");
     try {
+      const { data: profile, error: roleError } = await supabase.from("profiles").select("role").eq("id", sessionData.session.user.id).maybeSingle();
+      if (roleError) throw new Error("Gagal membaca role akun dari Supabase: " + roleError.message);
+      if (profile?.role !== "owner") {
+        setVisible(false); setData(null);
+        setError("Role akun yang terbaca adalah: " + (profile?.role || "tidak ditemukan") + ". Akun ini belum memiliki akses Owner.");
+        return;
+      }
+      setVisible(true);
       const headers = { Authorization: `Bearer ${token}` };
       const dashboardResponse = await fetch("/api/owner/dashboard", { headers, cache: "no-store" });
       const result = await dashboardResponse.json();
-      if (dashboardResponse.status === 403) { setVisible(false); setData(null); setError(result.error || "Akun ini belum dikenali sebagai Owner. Periksa kolom role di Supabase."); return; }
       if (!dashboardResponse.ok) throw new Error(result.error || "Dashboard tidak dapat dimuat.");
-      setVisible(true); setData(result);
+      setData(result);
       const announcementResponse = await fetch("/api/announcements", { headers, cache: "no-store" });
       const announcementResult = await announcementResponse.json();
       if (announcementResponse.ok) setAnnouncements(announcementResult.announcements || []);
@@ -46,7 +55,7 @@ export default function OwnerDashboard() {
       else setError(premiumResult.error || "Daftar pembayaran Premium gagal dimuat.");
     } catch (e) {
       setError(e instanceof Error ? e.message : "Terjadi kesalahan.");
-    } finally { setLoading(false); }
+    } finally { setLoading(false); setCheckingRole(false); }
   }, []);
 
   useEffect(() => {
@@ -111,7 +120,8 @@ export default function OwnerDashboard() {
     } catch (e) { setError(e instanceof Error ? e.message : "Terjadi kesalahan."); }
   }
 
-  if (!visible && !loading && !error) return null;
+  if (!visible && !loading && !error && !checkingRole) return null;
+  if (checkingRole && !visible && !error) return <section className="section owner-dashboard" id="owner-dashboard"><p>Memeriksa akses Owner...</p></section>;
 
   return (
     <section className="section owner-dashboard" id="owner-dashboard">
