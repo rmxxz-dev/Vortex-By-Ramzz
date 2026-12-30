@@ -33,7 +33,7 @@ export default function OwnerDashboard() {
       const headers = { Authorization: `Bearer ${token}` };
       const dashboardResponse = await fetch("/api/owner/dashboard", { headers, cache: "no-store" });
       const result = await dashboardResponse.json();
-      if (dashboardResponse.status === 403) { setVisible(false); setData(null); return; }
+      if (dashboardResponse.status === 403) { setVisible(false); setData(null); setError(result.error || "Akun ini belum dikenali sebagai Owner. Periksa kolom role di Supabase."); return; }
       if (!dashboardResponse.ok) throw new Error(result.error || "Dashboard tidak dapat dimuat.");
       setVisible(true); setData(result);
       const announcementResponse = await fetch("/api/announcements", { headers, cache: "no-store" });
