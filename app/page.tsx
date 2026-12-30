@@ -4,6 +4,7 @@ import { useState } from "react";
 import WelcomeFlow from "./components/WelcomeFlow";
 import GamingCenter from "./components/GamingCenter";
 import Marketplace from "./components/Marketplace";
+import AICenter from "./components/AICenter";
 import {
   ArrowRight, Gamepad2, ShoppingBag, Sparkles, Cpu, Menu, X,
   Search, Crown, Zap, ShieldCheck, Trophy, ChevronRight
@@ -101,11 +102,13 @@ export default function Home() {
 
       <Marketplace />
 
+      <AICenter />
+
       <section className="section other-section">
         <div className="section-kicker">02 — 04 / EXPLORE MORE</div>
         <div className="mini-grid">
           <article className="mini-card marketplace"><div className="mini-icon"><ShoppingBag /></div><span>02 / DIGITAL STORE</span><h3>Trade your way.</h3><p>Marketplace untuk produk digital, voucher, APK, dan layanan pilihan.</p><a href="#account">Segera hadir <ChevronRight size={15} /></a></article>
-          <article className="mini-card ai" id="ai"><div className="mini-icon"><Sparkles /></div><span>03 / AI CENTER</span><h3>Make ideas happen.</h3><p>Asisten AI untuk membantu kreativitas, menulis, dan eksplorasi ide.</p><a href="#account">Segera hadir <ChevronRight size={15} /></a></article>
+          <article className="mini-card ai"><div className="mini-icon"><Sparkles /></div><span>03 / AI CENTER</span><h3>Make ideas happen.</h3><p>Asisten AI untuk membantu kreativitas, menulis, dan eksplorasi ide.</p><a href="#account">Segera hadir <ChevronRight size={15} /></a></article>
           <article className="mini-card technology" id="technology"><div className="mini-icon"><Cpu /></div><span>04 / TECH LAB</span><h3>Tools that help.</h3><p>QR generator, password generator, kalkulator, dan tools digital lainnya.</p><a href="#account">Segera hadir <ChevronRight size={15} /></a></article>
         </div>
       </section>
