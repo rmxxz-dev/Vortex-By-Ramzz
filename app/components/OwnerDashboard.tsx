@@ -115,6 +115,7 @@ export default function OwnerDashboard() {
 
   return (
     <section className="section owner-dashboard" id="owner-dashboard">
+      {visible && <button type="button" onClick={() => document.getElementById("owner-dashboard")?.scrollIntoView({ behavior: "smooth", block: "start" })} aria-label="Buka Owner Dashboard" style={{ position: "fixed", right: 16, bottom: 88, zIndex: 1200, display: "inline-flex", alignItems: "center", gap: 8, padding: "12px 16px", border: "1px solid rgba(185,140,255,.55)", borderRadius: 999, background: "linear-gradient(135deg,#7c3aed,#4c1d95)", color: "#fff", fontWeight: 800, boxShadow: "0 8px 28px rgba(76,29,149,.45)", cursor: "pointer" }}><Crown size={16} /> Owner Dashboard</button>}
       <div className="section-kicker">VORTEX CONTROL / OWNER ONLY</div>
       <div className="owner-head">
         <div><h2>Owner <span>Dashboard.</span></h2><p>Pusat ringkasan akun dan aktivitas komunitas VORTEX.</p></div>
