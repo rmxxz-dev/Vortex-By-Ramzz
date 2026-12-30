@@ -2,7 +2,7 @@
 
 import { ChangeEvent, useCallback, useEffect, useState } from "react";
 import { supabase } from "../../lib/supabase/client";
-import { CheckCircle2, Clock3, Crown, FileUp, QrCode, Wallet } from "lucide-react";
+import { Clock3, Crown, FileUp, QrCode, Wallet } from "lucide-react";
 
 const plans = [
   { days: 7, price: 4000, label: "7 Hari" },
@@ -93,7 +93,7 @@ export default function PremiumCenter() {
             <button type="button" className={method === "gopay" ? "active" : ""} onClick={() => setMethod("gopay")}>GoPay</button>
             <button type="button" className={method === "qris" ? "active" : ""} onClick={() => setMethod("qris")}><QrCode size={14}/> QRIS</button>
           </div>
-          {method === "dana" && <div className="premium-destination"><small>TRANSFER DANA KE</small><strong>083115428307</strong><span>Atas nama pemilik VORTEX</span></div>}
+          {method === "dana" && <div className="premium-destination"><small>TRANSFER DANA KE</small><strong>083115428307</strong><span>Pastikan nama penerima sesuai dengan aplikasi sebelum transfer.</span></div>}
           {method === "gopay" && <div className="premium-destination"><small>TRANSFER GOPAY KE</small><strong>0895637271470</strong><span>Atas nama pemilik VORTEX</span></div>}
           {method === "qris" && <div className="premium-qris-placeholder"><QrCode size={32}/><strong>QRIS resmi belum diunggah</strong><span>Metode QRIS akan aktif setelah Owner memasang gambar QRIS yang valid.</span></div>}
           <div className="premium-selected-total"><span>Total pembayaran</span><strong>{rupiah(plans.find(p => p.days === selected)!.price)}</strong></div>
