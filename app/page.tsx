@@ -8,6 +8,7 @@ import TechnologyTools from "./components/TechnologyTools";
 import AccountSystem from "./components/AccountSystem";
 import OwnerDashboard from "./components/OwnerDashboard";
 import MemberAnnouncements from "./components/MemberAnnouncements";
+import PremiumCenter from "./components/PremiumCenter";
 import {
   ArrowRight, Gamepad2, ShoppingBag, Cpu, Menu, X,
   Search, Crown, Zap, ShieldCheck, Trophy, ChevronRight
@@ -113,11 +114,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="premium-band" id="premium">
-        <div className="premium-symbol"><Crown size={25} /></div>
-        <div><span>VORTEX PREMIUM</span><h2>Unlock more. Explore further.</h2><p>Nikmati fitur tambahan tanpa mengorbankan keadilan dalam permainan.</p></div>
-        <span className="premium-note">DETAIL PAKET MENYUSUL</span>
-      </section>
+      <PremiumCenter />
 
       <AccountSystem />
       <MemberAnnouncements />
