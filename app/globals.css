@@ -310,3 +310,20 @@
 .member-announcement-meta small{display:flex;align-items:center;gap:5px;color:#89819a;font-size:10px;white-space:nowrap}
 .member-announcements-list article p{margin:12px 0 0;color:#bcb4ca;font-size:13px;line-height:1.7;white-space:pre-wrap}
 @media(max-width:680px){.member-announcements-list{grid-template-columns:1fr}.owner-announcements{padding:15px}.owner-announcement-list article>div{align-items:flex-start;flex-direction:column;gap:5px}.member-announcement-meta{flex-direction:column;gap:6px}}
+
+
+/* VORTEX Premium Member Identity Card */
+.vortex-member-card{position:relative;overflow:hidden;margin:0 0 22px;padding:19px;border:1px solid #a78bfa66;border-radius:17px;text-align:left;background:radial-gradient(circle at 90% 5%,#8b5cf655,transparent 38%),linear-gradient(135deg,#21143d,#100d20 65%,#17112c);box-shadow:0 14px 40px #0005}
+.vortex-member-card:after{content:"V";position:absolute;right:10px;top:35px;font:700 125px 'Space Grotesk';color:#ffffff08;pointer-events:none}
+.vortex-member-card-top,.vortex-member-card-bottom{position:relative;z-index:1;display:flex;justify-content:space-between;gap:10px;color:#c7b4ff;font:700 9px 'Space Grotesk';letter-spacing:1.8px}
+.vortex-member-card-top span:first-child{font-size:15px;letter-spacing:3px;color:#fff}
+.vortex-member-main{position:relative;z-index:1;display:flex;align-items:center;gap:13px;margin:25px 0 20px}
+.vortex-member-photo{width:58px;height:58px;flex:0 0 58px;display:grid;place-items:center;overflow:hidden;border:2px solid #c4a8ff;border-radius:17px;background:#7650b655;color:#e7d9ff}
+.vortex-member-photo img{width:100%;height:100%;object-fit:cover}
+.vortex-member-identity{min-width:0;display:flex;flex-direction:column;gap:5px}
+.vortex-member-identity small,.vortex-member-meta small{color:#a99abd;font-size:8px;letter-spacing:1.4px}
+.vortex-member-identity strong{overflow-wrap:anywhere;color:#fff;font:700 19px 'Space Grotesk'}
+.vortex-member-identity span{overflow-wrap:anywhere;color:#b8adc9;font-size:10px}
+.vortex-member-meta{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:13px 0;border-top:1px solid #ffffff20;border-bottom:1px solid #ffffff20}
+.vortex-member-meta>div{display:flex;flex-direction:column;gap:6px}.vortex-member-meta strong{color:#fff;font:700 12px 'Space Grotesk';overflow-wrap:anywhere}.vortex-member-meta strong.premium-active{color:#e7c879}
+.vortex-member-card-bottom{margin-top:14px;color:#a99abd;font-size:7px;letter-spacing:1.2px}
