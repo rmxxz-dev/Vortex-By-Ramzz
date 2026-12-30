@@ -59,3 +59,51 @@
  .bottom-nav a:active,.bottom-nav button:active{transform:scale(.94)}
  .bottom-nav span{white-space:nowrap;font-size:8px}
 }
+
+
+/* VORTEX Marketplace */
+.marketplace-section{background:radial-gradient(ellipse at 85% 15%,#17395a33,transparent 48%),#090812;border-top:1px solid var(--line)}
+.marketplace-head{display:flex;justify-content:space-between;align-items:flex-end;gap:25px}
+.marketplace-head h2{font:700 clamp(32px,4vw,48px)/1.15 'Space Grotesk';letter-spacing:-1.8px;margin:17px 0 10px}
+.marketplace-head h2 span{background:linear-gradient(95deg,#c2a3ff,#58c9ff);color:transparent;background-clip:text}
+.marketplace-head p{color:#a39db2;font-size:12px;line-height:1.8;margin:0}
+.market-cart-button{display:flex;align-items:center;gap:9px;padding:12px 15px;border:1px solid #a47aff55;border-radius:9px;background:#8659df20;color:#e9ddff;font-size:11px;cursor:pointer;white-space:nowrap}
+.market-cart-button b{display:grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:20px;background:#8756db;color:white;font-size:10px}
+.market-search-row{margin:32px 0 22px;display:flex;flex-direction:column;gap:15px}
+.market-search{height:44px;display:flex;align-items:center;gap:10px;padding:0 14px;border:1px solid #ffffff1c;border-radius:9px;background:#11101c;color:#a98aff}
+.market-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#fff;font:inherit;font-size:11px}
+.market-categories{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.market-category{white-space:nowrap;border:1px solid #ffffff1b;border-radius:7px;background:#ffffff05;color:#b4aec2;padding:9px 13px;font-size:10px;cursor:pointer}
+.market-category.active{background:#8052d8;color:white;border-color:#a47bff}
+.market-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.market-card{overflow:hidden;border:1px solid #ffffff14;border-radius:13px;background:linear-gradient(145deg,#171327,#100e1a)}
+.market-art{height:145px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;background:radial-gradient(circle at 50% 45%,#9561e94d,transparent 55%),linear-gradient(135deg,#21163b,#11101e);color:#d7c4ff}
+.market-art svg{width:35px;height:35px}.market-art span{font:700 8px 'Space Grotesk';letter-spacing:2px;color:#c2a8ff}
+.market-voucher{background:radial-gradient(circle at 50% 45%,#2489a94d,transparent 55%),linear-gradient(135deg,#13283b,#11101e);color:#9ce7ff}
+.market-service{background:radial-gradient(circle at 50% 45%,#b25caa4d,transparent 55%),linear-gradient(135deg,#351b3b,#11101e);color:#ffc1f0}
+.market-tool{background:radial-gradient(circle at 50% 45%,#4b9a6c4d,transparent 55%),linear-gradient(135deg,#17372d,#11101e);color:#a5efc0}
+.market-card-body{padding:16px}
+.market-card-meta{display:flex;justify-content:space-between;gap:8px;color:#b99aff;font:700 8px 'Space Grotesk';letter-spacing:.5px}
+.market-status{color:#8f899e;text-align:right}
+.market-card h3{font:600 16px 'Space Grotesk';margin:12px 0 7px}
+.market-card p{min-height:58px;color:#9891a8;font-size:10px;line-height:1.7;margin:0 0 15px}
+.market-actions{display:flex;gap:8px}
+.market-actions button,.market-add{display:flex;align-items:center;justify-content:center;gap:6px;flex:1;border:1px solid #a27bff55;border-radius:7px;background:#8555d522;color:#d8c5ff;padding:10px 7px;font-size:10px;font-weight:700;cursor:pointer}
+.market-actions .market-add{background:linear-gradient(100deg,#8052d8,#5632a9);color:white;border:0}
+.market-add:disabled{opacity:.65;cursor:default}
+.market-note{display:flex;align-items:flex-start;gap:10px;margin-top:22px;padding:15px;border:1px solid #a47aff2c;border-radius:10px;background:#21163866;color:#a9a1b9;font-size:10px;line-height:1.7}
+.market-note svg{color:#b99aff;flex-shrink:0}
+.market-overlay{position:fixed;z-index:110;inset:0;display:grid;place-items:center;padding:18px;background:#05040bd9;backdrop-filter:blur(12px)}
+.market-dialog{position:relative;width:min(100%,430px);padding:28px;border:1px solid #a77cff55;border-radius:17px;background:radial-gradient(ellipse at 50% 0%,#30204e,#100e1b 65%);box-shadow:0 25px 100px #000b}
+.market-dialog-close{position:absolute;right:14px;top:14px;border:0;background:transparent;color:#bcb2d0;cursor:pointer}
+.market-dialog-icon{width:58px;height:58px;display:grid;place-items:center;margin-bottom:22px;border-radius:15px;background:#8957df2b;color:#c3a3ff}
+.market-dialog h3{font:700 24px 'Space Grotesk';margin:10px 0}
+.market-dialog p{color:#aaa3b8;font-size:11px;line-height:1.8}
+.market-detail-status{margin:20px 0;padding:12px;border-radius:8px;background:#ffffff09;color:#aaa3b8;font-size:10px;line-height:1.7}
+.market-add.wide{width:100%;padding:12px}
+.market-cart-dialog h3{font:700 23px 'Space Grotesk';margin:12px 0 20px}
+.market-cart-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #ffffff15;color:#eee}
+.market-cart-row span{font-size:11px}.market-cart-row small{display:block;margin-top:5px;color:#9991a9;font-size:9px}
+.market-cart-row button{border:0;background:transparent;color:#ff9eae;font-size:10px;cursor:pointer}
+@media(max-width:800px){.market-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.marketplace-head{align-items:flex-start;flex-direction:column}.market-cart-button{align-self:flex-start}.market-grid{gap:10px}.market-card-body{padding:12px}.market-card h3{font-size:13px}.market-card p{font-size:9px;min-height:78px}.market-card-meta{font-size:7px}.market-actions{flex-direction:column}.market-art{height:120px}.market-dialog{padding:24px 20px}}
