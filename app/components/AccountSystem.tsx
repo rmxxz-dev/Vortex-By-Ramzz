@@ -17,8 +17,9 @@ export default function AccountSystem() {
   const [session, setSession] = useState<Session | null>(null);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
-  const [profile, setProfile] = useState<{ username: string; role: string; avatar_url: string | null } | null>(null);
+  const [profile, setProfile] = useState<{ username: string; role: string; avatar_url: string | null; premium_until: string | null; created_at: string | null } | null>(null);
   const [editUsername, setEditUsername] = useState("");
+  const [editAvatar, setEditAvatar] = useState("");
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => setSession(data.session));
@@ -29,8 +30,8 @@ export default function AccountSystem() {
   useEffect(() => {
     if (!session?.user) { setProfile(null); return; }
     let active = true;
-    supabase.from("profiles").select("username, role, avatar_url").eq("id", session.user.id).single().then(({ data }) => {
-      if (active && data) { setProfile(data); setEditUsername(data.username); }
+    supabase.from("profiles").select("username, role, avatar_url, premium_until, created_at").eq("id", session.user.id).single().then(({ data }) => {
+      if (active && data) { setProfile(data); setEditUsername(data.username); setEditAvatar(data.avatar_url || ""); }
     });
     return () => { active = false; };
   }, [session?.user.id]);
@@ -40,7 +41,7 @@ export default function AccountSystem() {
     const value = editUsername.trim();
     if (!/^[a-zA-Z0-9_]{3,20}$/.test(value)) { setMessage("Username harus 3–20 karakter, huruf, angka, atau garis bawah."); return; }
     setBusy(true); setMessage("");
-    const { data, error } = await supabase.from("profiles").update({ username: value, updated_at: new Date().toISOString() }).eq("id", session?.user.id).select("username, role, avatar_url").single();
+    const { data, error } = await supabase.from("profiles").update({ username: value, avatar_url: editAvatar.trim() || null, updated_at: new Date().toISOString() }).eq("id", session?.user.id).select("username, role, avatar_url, premium_until, created_at").single();
     setBusy(false);
     if (error) setMessage(error.code === "23505" ? "Username sudah digunakan." : error.message);
     else { setProfile(data); setMessage("Profil berhasil diperbarui."); }
@@ -103,10 +104,33 @@ export default function AccountSystem() {
         <div className="account-card">
           {session ? (
             <div className="account-signed">
-              <div className="account-avatar"><UserRound size={30}/></div>
+              <div className="vortex-member-card">
+                <div className="vortex-member-card-top"><span>VORTEX</span><span>MEMBER IDENTITY</span></div>
+                <div className="vortex-member-main">
+                  <div className="vortex-member-photo">
+                    {profile?.avatar_url ? <img src={profile.avatar_url} alt="Foto profil" /> : <UserRound size={30}/>}
+                  </div>
+                  <div className="vortex-member-identity">
+                    <small>MEMBER</small>
+                    <strong>{profile?.username || session.user.user_metadata?.username || "VORTEX Member"}</strong>
+                    <span>{session.user.email}</span>
+                  </div>
+                </div>
+                <div className="vortex-member-meta">
+                  <div><small>MEMBER ID</small><strong>{session.user.id.slice(0, 8).toUpperCase()}</strong></div>
+                  <div><small>STATUS</small><strong className={profile?.premium_until && new Date(profile.premium_until).getTime() > Date.now() ? "premium-active" : ""}>{profile?.premium_until && new Date(profile.premium_until).getTime() > Date.now() ? "PREMIUM" : "FREE MEMBER"}</strong></div>
+                </div>
+                <div className="vortex-member-card-bottom"><span>PLAY. TRADE. CREATE. EXPLORE.</span><span>BY RAMZZ</span></div>
+              </div>
               <span className="account-kicker">VORTEX ACCOUNT ACTIVE</span>
               <h3>Selamat datang!</h3>
-              <p>{session.user.user_metadata?.username || session.user.email}</p>
+              <form className="account-profile-form" onSubmit={saveProfile}>
+                <label>Username</label>
+                <div className="account-input"><UserRound size={16}/><input value={editUsername} onChange={e=>setEditUsername(e.target.value)} maxLength={20} minLength={3} required /></div>
+                <label>URL foto profil (opsional)</label>
+                <div className="account-input"><input value={editAvatar} onChange={e=>setEditAvatar(e.target.value)} placeholder="https://..." type="url" /></div>
+                <button className="account-submit" type="submit" disabled={busy}>Simpan Profil</button>
+              </form>
               <small>{session.user.email}</small>
               <button className="account-submit" type="button" onClick={signOut}><LogOut size={16}/> Keluar</button>
             </div>
