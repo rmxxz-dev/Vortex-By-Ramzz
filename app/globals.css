@@ -138,3 +138,34 @@
 .ai-result p{white-space:pre-wrap;color:#ddd5e9;font-size:11px;line-height:1.8}.ai-result>small{color:#9b91ac;font-size:9px;line-height:1.6}
 .ai-disclaimer{display:flex;align-items:flex-start;gap:10px;margin-top:17px;padding:14px;border:1px solid #a47aff2b;border-radius:9px;background:#21163855;color:#aaa1b9;font-size:10px;line-height:1.7}.ai-disclaimer svg{flex-shrink:0;color:#b99aff}
 @media(max-width:700px){.ai-center-head{align-items:flex-start;flex-direction:column}.ai-workspace{grid-template-columns:1fr}.ai-mode-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:13px}.ai-mode-label{grid-column:1/-1;margin:3px}.ai-mode{margin:0;padding:11px 8px;gap:8px}.ai-mode b{font-size:10px}.ai-mode small{font-size:8px}.ai-compose{padding:16px}}
+
+
+/* VORTEX AI Chat */
+.ai-tabs{display:flex;gap:8px;margin:0 0 14px}
+.ai-tabs button{display:flex;align-items:center;gap:8px;padding:11px 15px;border:1px solid #ffffff1c;border-radius:8px;background:#ffffff06;color:#aaa2ba;font-size:10px;font-weight:700;cursor:pointer}
+.ai-tabs button.active{background:#8052d833;border-color:#a47aff66;color:#e4d7ff}
+.vortex-chat{overflow:hidden;border:1px solid #ffffff18;border-radius:14px;background:linear-gradient(145deg,#171327,#100e1a)}
+.vortex-chat-head{height:75px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}
+.vortex-chat-head .ai-compose-title{margin:0}
+.ai-new-chat{display:flex;align-items:center;gap:7px;padding:9px 11px;border:1px solid #ffffff20;border-radius:8px;background:#ffffff08;color:#d5c9e9;font-size:10px;cursor:pointer}
+.vortex-chat-messages{height:390px;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:20px;scrollbar-color:#49366a transparent}
+.vortex-message{display:flex;align-items:flex-start;gap:11px;max-width:850px}
+.vortex-message.user{align-self:flex-end;flex-direction:row-reverse}
+.vortex-message-avatar{width:32px;height:32px;flex:0 0 32px;display:grid;place-items:center;border-radius:10px;background:#8658db35;color:#c5a8ff;font-size:11px;font-weight:700}
+.vortex-message.user .vortex-message-avatar{background:#263e58;color:#a9dcff}
+.vortex-message-body{min-width:0;padding:11px 14px;border:1px solid #ffffff12;border-radius:4px 12px 12px 12px;background:#ffffff06}
+.vortex-message.user .vortex-message-body{border-radius:12px 4px 12px 12px;background:#8052d820}
+.vortex-message-body b{color:#cbb5ff;font-size:10px}
+.vortex-message.user .vortex-message-body b{color:#a9dcff}
+.vortex-message-body p{margin:7px 0 0;color:#e0dbea;font-size:11px;line-height:1.85;white-space:pre-wrap;overflow-wrap:anywhere}
+.ai-thinking{display:flex;align-items:center;gap:8px;color:#b9a5e5!important}
+.ai-spin{animation:aiSpin 1s linear infinite}
+@keyframes aiSpin{to{transform:rotate(360deg)}}
+.vortex-chat-form{display:flex;align-items:flex-end;gap:10px;padding:14px 18px;border-top:1px solid #ffffff12;background:#0e0c18}
+.vortex-chat-form textarea{flex:1;min-width:0;max-height:130px;resize:vertical;padding:12px 13px;border:1px solid #ffffff20;border-radius:9px;background:#171327;color:#fff;font:inherit;font-size:11px;line-height:1.6;outline:none}
+.vortex-chat-form textarea:focus{border-color:#9d75ef}
+.vortex-chat-form button{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border:0;border-radius:9px;background:linear-gradient(120deg,#8958e8,#5632a9);color:white;cursor:pointer}
+.vortex-chat-form button:disabled{opacity:.4;cursor:not-allowed}
+.vortex-chat-foot{padding:0 18px 13px;background:#0e0c18;color:#827a91;font-size:9px;line-height:1.5}
+.ai-chat-error{margin:12px 18px 0;padding:10px 12px;border:1px solid #b95d6b55;border-radius:8px;background:#6d273322;color:#ffb8c2;font-size:10px;line-height:1.6}
+@media(max-width:520px){.vortex-chat-messages{height:350px;padding:14px 11px;gap:15px}.vortex-chat-head{height:66px;padding:0 12px}.vortex-chat-form{padding:11px 10px;gap:7px}.vortex-chat-foot{padding:0 10px 11px;font-size:8px}.vortex-message-body p{font-size:10px}.ai-new-chat{padding:8px;font-size:9px}.ai-tabs button{flex:1;justify-content:center}}
