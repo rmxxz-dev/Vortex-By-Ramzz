@@ -29,7 +29,7 @@ export async function GET(request: NextRequest) {
     .maybeSingle();
 
   if (profileError) {
-    return NextResponse.json({ error: "Profil akun tidak dapat diverifikasi. Periksa tabel public.profiles." }, { status: 500 });
+    return NextResponse.json({ error: "Gagal membaca profil Owner: " + profileError.message }, { status: 500 });
   }
 
   if (requester?.role !== "owner") {
