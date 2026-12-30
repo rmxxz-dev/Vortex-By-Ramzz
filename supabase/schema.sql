@@ -40,3 +40,14 @@ for each row execute procedure public.handle_new_vortex_user();
 
 -- Restrict role changes: members cannot promote themselves.
 revoke update (role, premium_until) on public.profiles from anon, authenticated;
+
+-- Allow members to edit only their own public profile fields.
+drop policy if exists "Users can update their own profile" on public.profiles;
+create policy "Users can update their own profile"
+on public.profiles for update to authenticated
+using (auth.uid() = id)
+with check (auth.uid() = id);
+
+grant select on public.profiles to authenticated;
+grant update (username, avatar_url, updated_at) on public.profiles to authenticated;
+revoke update (role, premium_until, email, id, created_at) on public.profiles from anon, authenticated;
