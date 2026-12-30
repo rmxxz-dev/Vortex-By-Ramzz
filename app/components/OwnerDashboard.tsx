@@ -28,16 +28,15 @@ export default function OwnerDashboard() {
     setLoading(true); setError("");
     try {
       const headers = { Authorization: `Bearer ${token}` };
-      const [dashboardResponse, announcementResponse] = await Promise.all([
-        fetch("/api/owner/dashboard", { headers, cache: "no-store" }),
-        fetch("/api/announcements", { headers, cache: "no-store" }),
-      ]);
+      const dashboardResponse = await fetch("/api/owner/dashboard", { headers, cache: "no-store" });
       const result = await dashboardResponse.json();
       if (dashboardResponse.status === 403) { setVisible(false); setData(null); return; }
       if (!dashboardResponse.ok) throw new Error(result.error || "Dashboard tidak dapat dimuat.");
+      setVisible(true); setData(result);
+      const announcementResponse = await fetch("/api/announcements", { headers, cache: "no-store" });
       const announcementResult = await announcementResponse.json();
-      if (!announcementResponse.ok) throw new Error(announcementResult.error || "Pengumuman tidak dapat dimuat.");
-      setVisible(true); setData(result); setAnnouncements(announcementResult.announcements || []);
+      if (announcementResponse.ok) setAnnouncements(announcementResult.announcements || []);
+      else { setAnnouncements([]); setError(announcementResult.error || "Jalankan SQL pengumuman di Supabase untuk mengaktifkan notifikasi."); }
     } catch (e) {
       setError(e instanceof Error ? e.message : "Terjadi kesalahan.");
     } finally { setLoading(false); }
