@@ -2,18 +2,21 @@
 
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import { supabase } from "../../lib/supabase/client";
-import { Activity, Bell, Crown, RefreshCw, Send, Shield, Trash2, Users } from "lucide-react";
+import { Activity, Bell, CheckCircle2, Crown, ExternalLink, RefreshCw, Send, Shield, Trash2, Users, XCircle } from "lucide-react";
 
 type DashboardData = {
   stats: { total: number; owners: number; admins: number; members: number };
   recentUsers: { id: string; username: string; email: string; role: string; created_at: string }[];
 };
 type Announcement = { id: string; title: string; body: string; created_at: string };
+type PremiumOrder = { id: string; user_id: string; username: string; email: string; package_days: number; amount: number; payment_method: string; proofUrl: string | null; created_at: string };
 
 export default function OwnerDashboard() {
   const [visible, setVisible] = useState(false);
   const [data, setData] = useState<DashboardData | null>(null);
   const [announcements, setAnnouncements] = useState<Announcement[]>([]);
+  const [premiumOrders, setPremiumOrders] = useState<PremiumOrder[]>([]);
+  const [reviewing, setReviewing] = useState("");
   const [title, setTitle] = useState("");
   const [body, setBody] = useState("");
   const [loading, setLoading] = useState(false);
@@ -37,6 +40,10 @@ export default function OwnerDashboard() {
       const announcementResult = await announcementResponse.json();
       if (announcementResponse.ok) setAnnouncements(announcementResult.announcements || []);
       else { setAnnouncements([]); setError(announcementResult.error || "Jalankan SQL pengumuman di Supabase untuk mengaktifkan notifikasi."); }
+      const premiumResponse = await fetch("/api/owner/premium-orders", { headers, cache: "no-store" });
+      const premiumResult = await premiumResponse.json();
+      if (premiumResponse.ok) setPremiumOrders(premiumResult.orders || []);
+      else setError(premiumResult.error || "Daftar pembayaran Premium gagal dimuat.");
     } catch (e) {
       setError(e instanceof Error ? e.message : "Terjadi kesalahan.");
     } finally { setLoading(false); }
@@ -47,6 +54,25 @@ export default function OwnerDashboard() {
     const { data: listener } = supabase.auth.onAuthStateChange(() => { void load(); });
     return () => listener.subscription.unsubscribe();
   }, [load]);
+
+  async function reviewPremium(orderId: string, action: "approve" | "reject") {
+    const prompt = action === "approve" ? "Setujui pembayaran ini dan aktifkan Premium member?" : "Tolak pembayaran ini?";
+    if (!window.confirm(prompt)) return;
+    setReviewing(orderId); setError(""); setNotice("");
+    try {
+      const { data: sessionData } = await supabase.auth.getSession();
+      const response = await fetch("/api/owner/premium-orders", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${sessionData.session?.access_token || ""}` },
+        body: JSON.stringify({ orderId, action }),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Review pembayaran gagal.");
+      setNotice(action === "approve" ? "Pembayaran disetujui. Premium member telah diaktifkan." : "Pembayaran ditolak.");
+      await load();
+    } catch (e) { setError(e instanceof Error ? e.message : "Terjadi kesalahan."); }
+    finally { setReviewing(""); }
+  }
 
   async function publish(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -109,6 +135,15 @@ export default function OwnerDashboard() {
             <thead><tr><th>USERNAME</th><th>EMAIL</th><th>ROLE</th><th>TERDAFTAR</th></tr></thead>
             <tbody>{data.recentUsers.map(user => <tr key={user.id}><td>@{user.username}</td><td>{user.email}</td><td><span className={"owner-role " + user.role}>{user.role}</span></td><td>{new Date(user.created_at).toLocaleDateString("id-ID")}</td></tr>)}</tbody>
           </table></div>
+        </div>
+        <div className="owner-premium-orders">
+          <div className="owner-table-title"><div><h3><Crown size={18}/> Verifikasi Premium</h3><p>Periksa bukti transfer. Persetujuan akan menambahkan masa Premium secara otomatis.</p></div><span>{premiumOrders.length} MENUNGGU</span></div>
+          {premiumOrders.length === 0 ? <p className="owner-empty">Belum ada pembayaran yang menunggu verifikasi.</p> : <div className="owner-premium-list">{premiumOrders.map(order => <article key={order.id}>
+            <div className="owner-premium-order-head"><div><strong>@{order.username}</strong><small>{order.email}</small></div><b>Rp{order.amount.toLocaleString("id-ID")}</b></div>
+            <p>{order.package_days} hari Premium · {order.payment_method.toUpperCase()} · {new Date(order.created_at).toLocaleString("id-ID")}</p>
+            {order.proofUrl ? <a className="owner-proof-link" href={order.proofUrl} target="_blank" rel="noreferrer"><ExternalLink size={14}/> Lihat bukti pembayaran</a> : <small className="owner-error">Bukti tidak dapat dibuka. Periksa bucket penyimpanan.</small>}
+            <div className="owner-premium-actions"><button type="button" disabled={!!reviewing} onClick={() => void reviewPremium(order.id, "approve")}><CheckCircle2 size={15}/>{reviewing === order.id ? "Memproses..." : "Setujui & Aktifkan"}</button><button type="button" disabled={!!reviewing} onClick={() => void reviewPremium(order.id, "reject")}><XCircle size={15}/> Tolak</button></div>
+          </article>)}</div>}
         </div>
         <div className="owner-announcements">
           <div className="owner-table-title"><div><h3><Bell size={18}/> Pengumuman & Notifikasi</h3><p>Kirim informasi langsung ke seluruh member yang login.</p></div><span>{announcements.length} AKTIF</span></div>
