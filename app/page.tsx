@@ -3,6 +3,7 @@
 import { useState } from "react";
 import WelcomeFlow from "./components/WelcomeFlow";
 import GamingCenter from "./components/GamingCenter";
+import Marketplace from "./components/Marketplace";
 import {
   ArrowRight, Gamepad2, ShoppingBag, Sparkles, Cpu, Menu, X,
   Search, Crown, Zap, ShieldCheck, Trophy, ChevronRight
@@ -98,10 +99,12 @@ export default function Home() {
       <div className="explore-strip"><div><span className="section-kicker">MORE THAN JUST PLAY</span><h3>Satu tempat untuk <span>bermain, berkarya, dan berkembang.</span></h3><p>Mulai dari mini-game singkat, berburu produk digital, sampai memakai tools yang membantu aktivitasmu. VORTEX dirancang supaya semua hal penting terasa dekat dan mudah dijelajahi.</p></div><div className="explore-points"><div><Gamepad2/><b>Main santai</b><small>Tantangan ringan kapan saja.</small></div><div><Sparkles/><b>Eksplorasi ide</b><small>Ruang untuk kreativitas digital.</small></div><div><Cpu/><b>Tools praktis</b><small>Utilitas dalam satu tempat.</small></div></div></div>
       <div className={showGames ? "game-explore-panel is-open" : "game-explore-panel"} aria-hidden={!showGames}><div className="game-panel-top"><span>VORTEX / GAMING CENTER</span><button type="button" onClick={() => setShowGames(false)}><X size={17}/> Tutup</button></div><GamingCenter /></div>
 
+      <Marketplace />
+
       <section className="section other-section">
         <div className="section-kicker">02 — 04 / EXPLORE MORE</div>
         <div className="mini-grid">
-          <article className="mini-card marketplace" id="marketplace"><div className="mini-icon"><ShoppingBag /></div><span>02 / DIGITAL STORE</span><h3>Trade your way.</h3><p>Marketplace untuk produk digital, voucher, APK, dan layanan pilihan.</p><a href="#account">Segera hadir <ChevronRight size={15} /></a></article>
+          <article className="mini-card marketplace"><div className="mini-icon"><ShoppingBag /></div><span>02 / DIGITAL STORE</span><h3>Trade your way.</h3><p>Marketplace untuk produk digital, voucher, APK, dan layanan pilihan.</p><a href="#account">Segera hadir <ChevronRight size={15} /></a></article>
           <article className="mini-card ai" id="ai"><div className="mini-icon"><Sparkles /></div><span>03 / AI CENTER</span><h3>Make ideas happen.</h3><p>Asisten AI untuk membantu kreativitas, menulis, dan eksplorasi ide.</p><a href="#account">Segera hadir <ChevronRight size={15} /></a></article>
           <article className="mini-card technology" id="technology"><div className="mini-icon"><Cpu /></div><span>04 / TECH LAB</span><h3>Tools that help.</h3><p>QR generator, password generator, kalkulator, dan tools digital lainnya.</p><a href="#account">Segera hadir <ChevronRight size={15} /></a></article>
         </div>
