@@ -215,3 +215,36 @@
 .convert-row{display:flex;align-items:center;gap:12px;margin-top:15px;color:#b99aff}
 .convert-row select{flex:1;min-width:0;padding:12px;border:1px solid #ffffff20;border-radius:8px;background:#0c0a15;color:#eee}
 @media(max-width:700px){.tools-heading{align-items:flex-start;flex-direction:column}.tools-layout{grid-template-columns:1fr}.tools-menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:12px}.tools-menu button{padding:11px 8px;font-size:9px;gap:7px}.tools-workspace{padding:15px;min-height:360px}.tools-checks{gap:12px}.tools-output{align-items:flex-start;flex-direction:column}.tools-output button{align-self:flex-end}}
+
+
+/* VORTEX account system */
+.account-section{background:radial-gradient(ellipse at 12% 35%,#35205a44,transparent 48%),#090812;border-top:1px solid var(--line);padding-bottom:120px}
+.account-layout{display:grid;grid-template-columns:1fr minmax(300px,440px);gap:45px;align-items:center;margin-top:25px}
+.account-copy h2{font:700 clamp(32px,4vw,48px)/1.15 'Space Grotesk';letter-spacing:-1.8px;margin:15px 0}
+.account-copy h2 span{background:linear-gradient(95deg,#c2a3ff,#58c9ff);color:transparent;background-clip:text}
+.account-copy>p{max-width:470px;color:#a39db2;font-size:12px;line-height:1.9}
+.account-points{display:flex;flex-direction:column;gap:13px;margin-top:28px;color:#bdb4ce;font-size:11px}
+.account-points span{display:flex;align-items:center;gap:9px}.account-points svg{color:#b99aff}
+.account-card{padding:25px;border:1px solid #a47aff3d;border-radius:16px;background:linear-gradient(145deg,#1a1530,#100e1b);box-shadow:0 20px 65px #0005}
+.account-tabs{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:25px;padding:5px;border-radius:10px;background:#080710}
+.account-tabs button{display:flex;align-items:center;justify-content:center;gap:7px;padding:11px;border:0;border-radius:7px;background:transparent;color:#9b93aa;font-size:11px;cursor:pointer}
+.account-tabs button.active{background:#8052d8;color:white}
+.account-kicker{color:#b99aff;font:700 8px 'Space Grotesk';letter-spacing:2px}
+.account-card h3{font:700 23px 'Space Grotesk';margin:9px 0}
+.account-subtitle{color:#9e97ac;font-size:10px;line-height:1.7;margin:0 0 20px}
+.account-card form{display:flex;flex-direction:column;gap:13px}
+.account-card form>label{display:flex;flex-direction:column;gap:7px;color:#c9c1d7;font-size:10px;font-weight:700}
+.account-input{height:43px;display:flex;align-items:center;gap:9px;padding:0 12px;border:1px solid #ffffff20;border-radius:8px;background:#0b0914;color:#a98aff}
+.account-input:focus-within{border-color:#a47aff}
+.account-input input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:white;font:inherit;font-size:11px}
+.account-input input::placeholder{color:#686176}
+.account-forgot{align-self:flex-end;border:0;background:transparent;color:#b99aff;font-size:10px;cursor:pointer}
+.account-submit{width:100%;min-height:43px;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:7px;padding:12px;border:0;border-radius:8px;background:linear-gradient(100deg,#8958e8,#5632a9);color:#fff;font-size:11px;font-weight:700;cursor:pointer}
+.account-submit:disabled{opacity:.55;cursor:wait}
+.account-message{margin:14px 0 0;padding:11px;border:1px solid #a47aff35;border-radius:8px;background:#8052d81a;color:#d6c7f3;font-size:10px;line-height:1.7;overflow-wrap:anywhere}
+.account-terms{margin:14px 0 0;color:#81798f;font-size:9px;line-height:1.6}
+.account-signed{text-align:center;padding:20px 0 5px}
+.account-avatar{width:65px;height:65px;display:grid;place-items:center;margin:0 auto 18px;border-radius:20px;background:#8658db35;color:#d4baff}
+.account-signed h3{margin-top:10px}.account-signed p{color:#e4d9f5;font-size:12px}.account-signed small{display:block;color:#938aa4;font-size:10px;overflow-wrap:anywhere}
+.account-signed .account-submit{margin-top:25px}
+@media(max-width:700px){.account-layout{grid-template-columns:1fr;gap:24px}.account-copy h2{font-size:34px}.account-card{padding:20px}.account-section{padding-bottom:105px}}
