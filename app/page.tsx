@@ -113,7 +113,7 @@ export default function Home() {
         <span className="premium-note">DETAIL PAKET MENYUSUL</span>
       </section>
 
-      <nav className="bottom-nav" aria-label="Navigasi utama"><a href="#" aria-label="Beranda"><Gamepad2 size={17}/><span>Home</span></a><button type="button" className="bottom-nav-play" onClick={() => setShowGames(true)}><Gamepad2 size={18}/><span>Jelajahi Game</span></button><a href="#about"><Sparkles size={17}/><span>Kenali</span></a><a href="#marketplace"><ShoppingBag size={17}/><span>Lainnya</span></a></nav>
+      <nav className="bottom-nav" aria-label="Navigasi utama"><a href="#" onClick={() => { setShowGames(false); window.scrollTo({top:0,behavior:"smooth"}); }} aria-label="Beranda"><Gamepad2 size={17}/><span>Beranda</span></a><button type="button" className="bottom-nav-play" onClick={() => setShowGames(true)}><Gamepad2 size={18}/><span>Gaming</span></button><a href="#marketplace" onClick={() => setShowGames(false)}><ShoppingBag size={17}/><span>Store</span></a><a href="#ai" onClick={() => setShowGames(false)}><Sparkles size={17}/><span>AI Center</span></a><a href="#technology" onClick={() => setShowGames(false)}><Cpu size={17}/><span>Tools</span></a></nav>
       <footer className="footer">
         <a className="brand" href="#"><span className="brand-mark">V</span><span>VORTEX<small>BY RAMZZ</small></span></a>
         <p>Play. Trade. Create. Explore.</p>
