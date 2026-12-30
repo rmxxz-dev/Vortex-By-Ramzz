@@ -1,126 +1,64 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { ArrowLeft, Brain, Clock3, Gamepad2, MousePointer2, Play, RotateCcw, Sparkles, Trophy, X } from "lucide-react";
+import { useState } from "react";
+import { ArrowLeft, Blocks, Brain, Check, CircleDot, Gamepad2, Layers3, Palette, Play, RotateCcw, Sparkles, Trophy, X } from "lucide-react";
 
-type GameId = "reaction" | "click" | "guess" | "math";
-type GameInfo = { id: GameId; title: string; category: string; description: string; icon: typeof Gamepad2; badge: string };
-
-const games: GameInfo[] = [
-  { id: "reaction", title: "Tes Kecepatan Reaksi", category: "Reflex", description: "Uji seberapa cepat kamu merespons perubahan warna.", icon: MousePointer2, badge: "REACTION TEST" },
-  { id: "click", title: "Klik Secepatnya", category: "Arcade", description: "Kumpulkan klik sebanyak mungkin dalam 10 detik.", icon: Gamepad2, badge: "SPEED CLICK" },
-  { id: "guess", title: "Tebak Angka", category: "Brain", description: "Temukan angka rahasia dari petunjuk yang diberikan.", icon: Sparkles, badge: "NUMBER PUZZLE" },
-  { id: "math", title: "Math Sprint", category: "Puzzle", description: "Jawab soal matematika sederhana dengan cepat.", icon: Brain, badge: "BRAIN TRAINING" },
+type GameId = "merge" | "sort" | "stack" | "line";
+const games = [
+  {id:"merge" as const,title:"Neon Merge",category:"Puzzle",desc:"Gabungkan tile dengan angka sama untuk mencapai skor tertinggi.",tag:"MERGE PUZZLE",icon:Sparkles,cls:"merge"},
+  {id:"sort" as const,title:"Color Sort",category:"Casual",desc:"Pindahkan warna sampai setiap tabung berisi satu warna saja.",tag:"SATISFYING SORT",icon:Palette,cls:"sort"},
+  {id:"stack" as const,title:"Tower Rush",category:"Arcade",desc:"Jatuhkan balok tepat di atas menara dan bangun setinggi mungkin.",tag:"STACK CHALLENGE",icon:Layers3,cls:"stack"},
+  {id:"line" as const,title:"One Line",category:"Brain",desc:"Hubungkan semua titik dalam satu jalur tanpa mengulang garis.",tag:"ONE-LINE PUZZLE",icon:CircleDot,cls:"line"},
 ];
+const categories=["Semua","Arcade","Puzzle","Brain","Racing","Casual","Strategy","Board Games","Reflex","Multiplayer"];
+const colors=["#a879ff","#49c8e8","#ff8cc8","#f4c45e"];
 
-const categories = ["Semua", "Arcade", "Puzzle", "Brain", "Racing", "Casual", "Strategy", "Board Games", "Reflex", "Multiplayer"];
-
-export default function GamingCenter() {
-  const [category, setCategory] = useState("Semua");
-  const [query, setQuery] = useState("");
-  const [selected, setSelected] = useState<GameId | null>(null);
-  const [reactionPhase, setReactionPhase] = useState<"idle" | "wait" | "ready" | "done">("idle");
-  const [reactionStart, setReactionStart] = useState(0);
-  const [reactionScore, setReactionScore] = useState<number | null>(null);
-  const [clickRunning, setClickRunning] = useState(false);
-  const [clickTime, setClickTime] = useState(10);
-  const [clickScore, setClickScore] = useState(0);
-  const [guessTarget, setGuessTarget] = useState(0);
-  const [guessInput, setGuessInput] = useState("");
-  const [guessTries, setGuessTries] = useState(0);
-  const [guessMessage, setGuessMessage] = useState("Aku sudah memilih angka 1–100. Bisa kamu temukan?");
-  const [mathA, setMathA] = useState(7);
-  const [mathB, setMathB] = useState(8);
-  const [mathInput, setMathInput] = useState("");
-  const [mathScore, setMathScore] = useState(0);
-  const [mathCount, setMathCount] = useState(0);
-  const [mathMessage, setMathMessage] = useState("Jawab 5 soal untuk menyelesaikan tantangan.");
-
-  const filtered = games.filter((game) => (category === "Semua" || game.category === category) && (game.title + " " + game.description).toLowerCase().includes(query.toLowerCase()));
-
-  useEffect(() => {
-    if (reactionPhase !== "wait") return;
-    const timer = window.setTimeout(() => {
-      setReactionStart(Date.now());
-      setReactionPhase("ready");
-    }, 1600 + Math.random() * 2400);
-    return () => window.clearTimeout(timer);
-  }, [reactionPhase]);
-
-  useEffect(() => {
-    if (!clickRunning) return;
-    const timer = window.setInterval(() => setClickTime((time) => {
-      if (time <= 1) {
-        window.clearInterval(timer);
-        setClickRunning(false);
-        return 0;
-      }
-      return time - 1;
-    }), 1000);
-    return () => window.clearInterval(timer);
-  }, [clickRunning]);
-
-  function openGame(id: GameId) {
-    setSelected(id);
-    setReactionPhase("idle"); setReactionScore(null);
-    setClickRunning(false); setClickTime(10); setClickScore(0);
-    setGuessTarget(Math.floor(Math.random() * 100) + 1); setGuessInput(""); setGuessTries(0);
-    setGuessMessage("Aku sudah memilih angka 1–100. Bisa kamu temukan?");
-    setMathA(Math.floor(Math.random() * 12) + 2); setMathB(Math.floor(Math.random() * 12) + 2);
-    setMathInput(""); setMathScore(0); setMathCount(0); setMathMessage("Jawab 5 soal untuk menyelesaikan tantangan.");
-  }
-
-  function checkGuess() {
-    const value = Number(guessInput);
-    if (!guessInput || value < 1 || value > 100) { setGuessMessage("Masukkan angka antara 1 sampai 100."); return; }
-    setGuessTries((n) => n + 1);
-    if (value === guessTarget) setGuessMessage("Tepat! Kamu berhasil menemukan angkanya. 🎉");
-    else setGuessMessage(value < guessTarget ? "Terlalu kecil. Coba angka yang lebih besar!" : "Terlalu besar. Coba angka yang lebih kecil!");
-  }
-
-  function submitMath() {
-    if (mathCount >= 5 || mathInput.trim() === "") return;
-    const correct = Number(mathInput) === mathA + mathB;
-    const nextCount = mathCount + 1;
-    setMathScore((score) => score + (correct ? 1 : 0));
-    setMathCount(nextCount);
-    setMathMessage(correct ? "Benar! Lanjut soal berikutnya." : "Belum tepat, tetap semangat!");
-    setMathInput("");
-    if (nextCount < 5) { setMathA(Math.floor(Math.random() * 12) + 2); setMathB(Math.floor(Math.random() * 12) + 2); }
-    else setMathMessage("Selesai! Skor kamu: " + (mathScore + (correct ? 1 : 0)) + " dari 5.");
-  }
-
-  return (
-    <section className="section gaming-section" id="games">
-      <div className="section-kicker">01 / GAMING CENTER</div>
-      <div className="section-heading">
-        <div><h2>Ready, set, <span>play.</span></h2><p>Mulai dari tantangan refleks sampai asah otak. Pilih game dan langsung mainkan.</p></div>
-        <span className="count-pill"><Gamepad2 size={15} /> 4 GAME TERSEDIA · 100+ TARGET</span>
-      </div>
-      <div className="game-toolbar">
-        <div className="game-categories">{categories.map((item) => <button type="button" className={category === item ? "category-chip active" : "category-chip"} key={item} onClick={() => setCategory(item)}>{item}</button>)}</div>
-        <input className="game-search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Cari game..." aria-label="Cari game" />
-      </div>
-      <div className="game-grid">
-        {filtered.map((game) => { const Icon = game.icon; return (
-          <article className="game-card" key={game.id}>
-            <div className={"game-cover cover-" + game.id}><Icon size={34} /><span>{game.badge}</span></div>
-            <div className="game-card-body"><div className="game-card-meta"><span>{game.category}</span><span>GRATIS</span></div><h3>{game.title}</h3><p>{game.description}</p><button type="button" className="game-play-btn" onClick={() => openGame(game.id)}>Main sekarang <Play size={14} fill="currentColor" /></button></div>
-          </article>
-        ); })}
-      </div>
-      {filtered.length === 0 && <div className="game-empty">Game tidak ditemukan di kategori ini.</div>}
-      <div className="game-progress-note"><Trophy size={17} /><span>Ini batch pertama Gaming Center. Game tambahan akan hadir bertahap, dan skor lokal ini belum tersimpan ke akun.</span></div>
-
-      {selected && <div className="game-modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelected(null); }}>
-        <div className="game-modal" role="dialog" aria-modal="true" aria-label="Area permainan">
-          <div className="game-modal-head"><button type="button" className="game-back" onClick={() => setSelected(null)}><ArrowLeft size={16} /> Kembali</button><button type="button" className="game-close" aria-label="Tutup game" onClick={() => setSelected(null)}><X size={19} /></button></div>
-          {selected === "reaction" && <div className="play-area"><span className="play-kicker">REFLEX CHALLENGE</span><h2>Tes Kecepatan Reaksi</h2><p>Tekan tombol saat berubah hijau. Jangan terburu-buru!</p><button type="button" className={"reaction-pad " + reactionPhase} onClick={() => { if (reactionPhase === "idle" || reactionPhase === "done") { setReactionScore(null); setReactionPhase("wait"); } else if (reactionPhase === "wait") { setReactionPhase("done"); setReactionScore(-1); } else { setReactionScore(Date.now() - reactionStart); setReactionPhase("done"); } }}>{reactionPhase === "idle" || reactionPhase === "done" ? "MULAI TES" : reactionPhase === "wait" ? "TUNGGU..." : "KLIK SEKARANG!"}</button>{reactionScore !== null && <strong className="play-result">{reactionScore < 0 ? "Terlalu cepat! Coba lagi." : "Waktu reaksi: " + reactionScore + " ms"}</strong>}</div>}
-          {selected === "click" && <div className="play-area"><span className="play-kicker">SPEED CLICK</span><h2>Klik Secepatnya</h2><p>Tekan tombol sebanyak mungkin sebelum waktu habis.</p><div className="click-stats"><span><Clock3 size={16} /> {clickTime} detik</span><span><MousePointer2 size={16} /> {clickScore} klik</span></div><button type="button" className="click-pad" disabled={!clickRunning} onClick={() => setClickScore((score) => score + 1)}>{clickRunning ? "KLIK AKU!" : clickTime === 0 ? "WAKTU HABIS" : "SIAP?"}</button>{!clickRunning && <button type="button" className="play-again" onClick={() => { setClickTime(10); setClickScore(0); setClickRunning(true); }}>Mulai / ulangi <RotateCcw size={14} /></button>}</div>}
-          {selected === "guess" && <div className="play-area"><span className="play-kicker">NUMBER PUZZLE</span><h2>Tebak Angka</h2><p>{guessMessage}</p><div className="guess-form"><input type="number" min="1" max="100" value={guessInput} onChange={(event) => setGuessInput(event.target.value)} placeholder="1–100" /><button type="button" onClick={checkGuess}>Tebak</button></div><strong className="play-result">Jumlah percobaan: {guessTries}</strong><button type="button" className="play-again" onClick={() => { setGuessTarget(Math.floor(Math.random() * 100) + 1); setGuessInput(""); setGuessTries(0); setGuessMessage("Angka baru sudah dipilih. Ayo coba lagi!"); }}>Angka baru <RotateCcw size={14} /></button></div>}
-          {selected === "math" && <div className="play-area"><span className="play-kicker">BRAIN TRAINING</span><h2>Math Sprint</h2><p>{mathMessage}</p><div className="math-question">{mathCount >= 5 ? "SELESAI" : mathA + " + " + mathB + " = ?"}</div>{mathCount < 5 && <div className="guess-form"><input type="number" value={mathInput} onChange={(event) => setMathInput(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter") submitMath(); }} placeholder="Jawaban" /><button type="button" onClick={submitMath}>Jawab</button></div>}<strong className="play-result">Soal: {mathCount}/5 · Benar: {mathScore}</strong><button type="button" className="play-again" onClick={() => { setMathA(Math.floor(Math.random() * 12) + 2); setMathB(Math.floor(Math.random() * 12) + 2); setMathInput(""); setMathScore(0); setMathCount(0); setMathMessage("Jawab 5 soal untuk menyelesaikan tantangan."); }}>Mulai ulang <RotateCcw size={14} /></button></div>}
-        </div>
-      </div>}
-    </section>
-  );
+function newTiles(){return [0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,2];}
+function moveTiles(board:number[],dir:string){
+ const result=[...board]; let gained=0;
+ const lines:number[][]=[];
+ for(let r=0;r<4;r++) lines.push([0,1,2,3].map(c=>r*4+c));
+ for(let c=0;c<4;c++) lines.push([0,1,2,3].map(r=>r*4+c));
+ const chosen=dir==="left"||dir==="right"?lines.slice(0,4):lines.slice(4);
+ for(const indexes of chosen){
+  let ids=[...indexes]; if(dir==="right"||dir==="down")ids.reverse();
+  let vals=ids.map(i=>result[i]).filter(Boolean); const merged:number[]=[];
+  for(let i=0;i<vals.length;i++){if(vals[i]===vals[i+1]){merged.push(vals[i]*2);gained+=vals[i]*2;i++;}else merged.push(vals[i]);}
+  ids.forEach((id,i)=>result[id]=merged[i]||0);
+ }
+ const empty=result.map((v,i)=>v===0?i:-1).filter(i=>i>=0);
+ if(empty.length){const at=empty[Math.floor(Math.random()*empty.length)];result[at]=Math.random()<.85?2:4;}
+ return {board:result,gained};
+}
+export default function GamingCenter(){
+ const [category,setCategory]=useState("Semua"),[query,setQuery]=useState(""),[selected,setSelected]=useState<GameId|null>(null);
+ const [tiles,setTiles]=useState(newTiles()),[mergeScore,setMergeScore]=useState(0);
+ const [tubes,setTubes]=useState([[0,1,2,0],[1,2,0,1],[2,0,1,2],[]]),[moves,setMoves]=useState(0),[from,setFrom]=useState<number|null>(null);
+ const [tower,setTower]=useState(0),[stackPos,setStackPos]=useState(0),[stackDir,setStackDir]=useState(1),[stackWidth,setStackWidth]=useState(5),[stackStarted,setStackStarted]=useState(false);
+ const [linePath,setLinePath]=useState<number[]>([]),[lineDone,setLineDone]=useState(false);
+ const filtered=games.filter(g=>(category==="Semua"||g.category===category)&&(g.title+" "+g.desc).toLowerCase().includes(query.toLowerCase()));
+ function open(id:GameId){setSelected(id);setTiles(newTiles());setMergeScore(0);setTubes([[0,1,2,0],[1,2,0,1],[2,0,1,2],[]]);setMoves(0);setFrom(null);setTower(0);setStackPos(0);setStackDir(1);setStackWidth(5);setStackStarted(false);setLinePath([]);setLineDone(false);}
+ function merge(dir:string){const next=moveTiles(tiles,dir);setTiles(next.board);setMergeScore(s=>s+next.gained);}
+ function sortTube(index:number){if(from===null){if(tubes[index].length)setFrom(index);return;}if(from===index){setFrom(null);return;}const src=[...tubes[from]],dst=[...tubes[index]];const ball=src[src.length-1];if(dst.length<4&&(!dst.length||dst[dst.length-1]===ball)){src.pop();dst.push(ball);const next=tubes.map((t,i)=>i===from?src:i===index?dst:t);setTubes(next);setMoves(m=>m+1);}setFrom(null);}
+ function stackDrop(){if(!stackStarted){setStackStarted(true);setTower(1);return;}const width=Math.max(1,stackWidth-(tower%3===0?1:0));setStackWidth(width);setTower(t=>t+1);setStackPos(p=>p+stackDir*1.4);if(Math.abs(stackPos)>8)setStackDir(d=>-d);}
+ function resetStack(){setTower(0);setStackPos(0);setStackDir(1);setStackWidth(5);setStackStarted(false);}
+ const tubeSolved=tubes.slice(0,3).every(t=>t.length===4&&t.every(v=>v===t[0]));
+ const points=[{x:50,y:12},{x:18,y:42},{x:82,y:42},{x:30,y:82},{x:70,y:82}];
+ const edges=[[0,1],[0,2],[1,2],[1,3],[2,4],[3,4]];
+ function togglePoint(i:number){if(linePath.includes(i))return;const next=[...linePath,i];setLinePath(next);if(next.length===5)setLineDone(true);}
+ return <section className="section gaming-section" id="games">
+  <div className="section-kicker">01 / GAMING CENTER</div>
+  <div className="section-heading"><div><h2>Ready, set, <span>play.</span></h2><p>Mini-game modern yang ringan, interaktif, dan nyaman dimainkan di HP. Pilih tantanganmu!</p></div><span className="count-pill"><Gamepad2 size={15}/> 4 MINI GAMES · 100+ TARGET</span></div>
+  <div className="game-toolbar"><div className="game-categories">{categories.map(c=><button type="button" key={c} className={category===c?"category-chip active":"category-chip"} onClick={()=>setCategory(c)}>{c}</button>)}</div><input className="game-search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Cari mini game..." aria-label="Cari mini game"/></div>
+  <div className="game-grid">{filtered.map(g=>{const Icon=g.icon;return <article className="game-card" key={g.id}><div className={"game-cover cover-"+g.cls}><Icon size={36}/><span>{g.tag}</span></div><div className="game-card-body"><div className="game-card-meta"><span>{g.category}</span><span>GRATIS</span></div><h3>{g.title}</h3><p>{g.desc}</p><button type="button" className="game-play-btn" onClick={()=>open(g.id)}>Main sekarang <Play size={14} fill="currentColor"/></button></div></article>})}</div>
+  {!filtered.length&&<div className="game-empty">Belum ada game pada kategori atau pencarian ini. Game baru akan ditambahkan bertahap.</div>}
+  <div className="game-progress-note"><Trophy size={17}/><span>Batch pertama berisi 4 mini-game modern. Ini prototipe game lokal; skor belum tersimpan ke akun.</span></div>
+  {selected&&<div className="game-modal-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)setSelected(null);}}><div className="game-modal" role="dialog" aria-modal="true">
+   <div className="game-modal-head"><button type="button" className="game-back" onClick={()=>setSelected(null)}><ArrowLeft size={16}/> Kembali</button><button type="button" className="game-close" onClick={()=>setSelected(null)} aria-label="Tutup"><X size={19}/></button></div>
+   {selected==="merge"&&<div className="play-area"><span className="play-kicker">NEON MERGE</span><h2>Gabungkan tile!</h2><p>Geser papan ke kiri, kanan, atas, atau bawah. Tile dengan angka sama akan menyatu.</p><strong className="play-result">SKOR {mergeScore}</strong><div className="merge-board">{tiles.map((v,i)=><div key={i} className={v?"merge-tile tile-"+Math.min(v,128):"merge-tile"}>{v||""}</div>)}</div><div className="merge-controls"><button onClick={()=>merge("left")}>←</button><button onClick={()=>merge("up")}>↑</button><button onClick={()=>merge("down")}>↓</button><button onClick={()=>merge("right")}>→</button></div><button className="play-again" onClick={()=>{setTiles(newTiles());setMergeScore(0);}}><RotateCcw size={14}/> Mulai ulang</button></div>}
+   {selected==="sort"&&<div className="play-area"><span className="play-kicker">COLOR SORT</span><h2>Sortir warnanya</h2><p>Pindahkan satu bola ke tabung kosong atau warna yang sama sampai tiap tabung seragam.</p><div className="sort-tubes">{tubes.map((tube,i)=><button key={i} className={from===i?"sort-tube selected":"sort-tube"} onClick={()=>sortTube(i)}>{tube.map((ball,j)=><i key={j} style={{background:colors[ball]}}/>)}</button>)}</div><strong className="play-result">{tubeSolved?"Berhasil! Semua warna sudah tersortir.": "Langkah: "+moves}</strong><button className="play-again" onClick={()=>{setTubes([[0,1,2,0],[1,2,0,1],[2,0,1,2],[]]);setMoves(0);setFrom(null);}}><RotateCcw size={14}/> Acak ulang</button></div>}
+   {selected==="stack"&&<div className="play-area"><span className="play-kicker">TOWER RUSH</span><h2>Bangun menaramu</h2><p>Ketuk JATUHKAN saat balok bergerak tepat di atas menara.</p><strong className="play-result">TINGGI MENARA: {tower}</strong><div className="tower-stage"><div className="tower-base"/>{Array.from({length:Math.min(tower,9)}).map((_,i)=><i key={i} className="tower-block" style={{bottom:12+i*17,left:"50%",width:Math.max(18,stackWidth*12)+"px",transform:"translateX(calc(-50% + "+(i%2?stackPos*2:0)+"px))"}}/>)}{stackStarted&&<i className="tower-moving" style={{left:"calc(50% + "+stackPos*5+"px)",width:stackWidth*12+"px"}}/>}</div><button className="tower-drop" onClick={stackDrop}>{stackStarted?"JATUHKAN BALOK":"MULAI"}</button><button className="play-again" onClick={resetStack}><RotateCcw size={14}/> Reset menara</button></div>}
+   {selected==="line"&&<div className="play-area"><span className="play-kicker">ONE LINE</span><h2>Satu garis, semua titik</h2><p>Ketuk setiap titik satu kali. Rencanakan jalurmu sebelum mulai.</p><div className="line-board"><svg viewBox="0 0 100 100">{edges.map(([a,b],i)=><line key={i} x1={points[a].x} y1={points[a].y} x2={points[b].x} y2={points[b].y} stroke={linePath.includes(a)&&linePath.includes(b)?"#b18aff":"#54476e"} strokeWidth="1.8" strokeLinecap="round"/>)}{linePath.slice(1).map((p,i)=><line key={"p"+i} x1={points[linePath[i]].x} y1={points[linePath[i]].y} x2={points[p].x} y2={points[p].y} stroke="#d6baff" strokeWidth="3" strokeLinecap="round"/>)}{points.map((p,i)=><circle key={i} cx={p.x} cy={p.y} r="5" fill={linePath.includes(i)?"#c6a4ff":"#211a34"} stroke="#c6a4ff" strokeWidth="1.5"/>)}</svg>{points.map((p,i)=><button key={i} className={linePath.includes(i)?"line-point visited":"line-point"} style={{left:p.x+"%",top:p.y+"%"}} onClick={()=>togglePoint(i)} aria-label={"Titik "+(i+1)}>{i+1}</button>)}</div><strong className="play-result">{lineDone?"Jalur selesai! Nice!": "Titik dikunjungi: "+linePath.length+"/5"}</strong><button className="play-again" onClick={()=>{setLinePath([]);setLineDone(false);}}><RotateCcw size={14}/> Ulangi puzzle</button></div>}
+  </div></div>}
+ </section>;
 }
