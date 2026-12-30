@@ -17,12 +17,34 @@ export default function AccountSystem() {
   const [session, setSession] = useState<Session | null>(null);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
+  const [profile, setProfile] = useState<{ username: string; role: string; avatar_url: string | null } | null>(null);
+  const [editUsername, setEditUsername] = useState("");
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => setSession(data.session));
     const { data } = supabase.auth.onAuthStateChange((_event, next) => setSession(next));
     return () => data.subscription.unsubscribe();
   }, []);
+
+  useEffect(() => {
+    if (!session?.user) { setProfile(null); return; }
+    let active = true;
+    supabase.from("profiles").select("username, role, avatar_url").eq("id", session.user.id).single().then(({ data }) => {
+      if (active && data) { setProfile(data); setEditUsername(data.username); }
+    });
+    return () => { active = false; };
+  }, [session?.user.id]);
+
+  async function saveProfile(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const value = editUsername.trim();
+    if (!/^[a-zA-Z0-9_]{3,20}$/.test(value)) { setMessage("Username harus 3–20 karakter, huruf, angka, atau garis bawah."); return; }
+    setBusy(true); setMessage("");
+    const { data, error } = await supabase.from("profiles").update({ username: value, updated_at: new Date().toISOString() }).eq("id", session?.user.id).select("username, role, avatar_url").single();
+    setBusy(false);
+    if (error) setMessage(error.code === "23505" ? "Username sudah digunakan." : error.message);
+    else { setProfile(data); setMessage("Profil berhasil diperbarui."); }
+  }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
