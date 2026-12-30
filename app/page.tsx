@@ -19,6 +19,7 @@ const categories = ["Arcade", "Puzzle", "Brain", "Racing", "Casual", "Strategy",
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [showGames, setShowGames] = useState(false);
   const [search, setSearch] = useState("");
 
   const closeMenu = () => setMenuOpen(false);
@@ -32,7 +33,7 @@ export default function Home() {
           <span>VORTEX<small>BY RAMZZ</small></span>
         </a>
         <nav className={menuOpen ? "nav-links nav-open" : "nav-links"}>
-          <a href="#games" onClick={closeMenu}>Gaming</a>
+          <a href="#games" onClick={(e) => { e.preventDefault(); closeMenu(); setShowGames(true); }}>Gaming</a>
           <a href="#marketplace" onClick={closeMenu}>Marketplace</a>
           <a href="#ai" onClick={closeMenu}>AI Center</a>
           <a href="#technology" onClick={closeMenu}>Technology</a>
@@ -54,7 +55,7 @@ export default function Home() {
           <h1>One place.<br /><span>Endless possibilities.</span></h1>
           <p className="hero-copy">Main game, temukan produk digital, eksplorasi AI, dan gunakan tools praktis. Semua dalam satu dunia bernama VORTEX.</p>
           <div className="hero-buttons">
-            <a className="primary-btn" href="#games">Jelajahi VORTEX <ArrowRight size={17} /></a>
+            <button className="primary-btn" type="button" onClick={() => setShowGames(true)}>Jelajahi VORTEX <ArrowRight size={17} /></button>
             <a className="secondary-btn" href="#about">Kenali VORTEX</a>
           </div>
           <div className="hero-foot"><span><ShieldCheck size={15} /> Dibangun untuk komunitas</span><i /> <span><Zap size={15} /> Terus berkembang</span></div>
@@ -94,7 +95,8 @@ export default function Home() {
         </div>
       </section>
 
-      <GamingCenter />
+      <div className="explore-strip"><div><span className="section-kicker">MORE THAN JUST PLAY</span><h3>Satu tempat untuk <span>bermain, berkarya, dan berkembang.</span></h3><p>Mulai dari mini-game singkat, berburu produk digital, sampai memakai tools yang membantu aktivitasmu. VORTEX dirancang supaya semua hal penting terasa dekat dan mudah dijelajahi.</p></div><div className="explore-points"><div><Gamepad2/><b>Main santai</b><small>Tantangan ringan kapan saja.</small></div><div><Sparkles/><b>Eksplorasi ide</b><small>Ruang untuk kreativitas digital.</small></div><div><Cpu/><b>Tools praktis</b><small>Utilitas dalam satu tempat.</small></div></div></div>
+      <div className={showGames ? "game-explore-panel is-open" : "game-explore-panel"} aria-hidden={!showGames}><div className="game-panel-top"><span>VORTEX / GAMING CENTER</span><button type="button" onClick={() => setShowGames(false)}><X size={17}/> Tutup</button></div><GamingCenter /></div>
 
       <section className="section other-section">
         <div className="section-kicker">02 — 04 / EXPLORE MORE</div>
@@ -111,6 +113,7 @@ export default function Home() {
         <span className="premium-note">DETAIL PAKET MENYUSUL</span>
       </section>
 
+      <nav className="bottom-nav" aria-label="Navigasi utama"><a href="#" aria-label="Beranda"><Gamepad2 size={17}/><span>Home</span></a><button type="button" className="bottom-nav-play" onClick={() => setShowGames(true)}><Gamepad2 size={18}/><span>Jelajahi Game</span></button><a href="#about"><Sparkles size={17}/><span>Kenali</span></a><a href="#marketplace"><ShoppingBag size={17}/><span>Lainnya</span></a></nav>
       <footer className="footer">
         <a className="brand" href="#"><span className="brand-mark">V</span><span>VORTEX<small>BY RAMZZ</small></span></a>
         <p>Play. Trade. Create. Explore.</p>
