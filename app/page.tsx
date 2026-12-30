@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import WelcomeFlow from "./components/WelcomeFlow";
+import GamingCenter from "./components/GamingCenter";
 import {
   ArrowRight, Gamepad2, ShoppingBag, Sparkles, Cpu, Menu, X,
   Search, Crown, Zap, ShieldCheck, Trophy, ChevronRight
@@ -93,19 +94,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section gaming-section" id="games">
-        <div className="section-kicker">01 / GAMING CENTER</div>
-        <div className="section-heading">
-          <div><h2>Ready, set, <span>play.</span></h2><p>Temukan tantangan baru, pecahkan skor terbaikmu, dan nikmati berbagai genre permainan.</p></div>
-          <span className="count-pill"><Gamepad2 size={15} /> 100+ GAME TARGET</span>
-        </div>
-        <div className="category-row">{categories.map((cat) => <span className="category-chip" key={cat}>{cat}</span>)}</div>
-        <div className="coming-panel">
-          <div className="coming-icon"><Trophy size={27} /></div>
-          <div><span className="coming-label">GAME LIBRARY</span><h3>Petualangan pertamamu segera dimulai.</h3><p>Gaming Center sedang disiapkan. Game akan ditambahkan bertahap dan setiap game harus benar-benar bisa dimainkan.</p></div>
-          <span className="coming-status">COMING SOON</span>
-        </div>
-      </section>
+      <GamingCenter />
 
       <section className="section other-section">
         <div className="section-kicker">02 — 04 / EXPLORE MORE</div>
