@@ -6,7 +6,7 @@ import { ArrowRight, Fingerprint, Gamepad2, ShoppingBag, Sparkles, Cpu, ShieldCh
 const slides = [
   { eyebrow: "WELCOME TO VORTEX", title: "Satu dunia, banyak kemungkinan.", body: "Selamat datang di VORTEX By ramzz. Tempat bermain, berkreasi, berbelanja digital, dan menjelajahi teknologi.", icon: Sparkles },
   { eyebrow: "PLAY", title: "Temukan keseruan baru.", body: "Jelajahi Gaming Center dengan berbagai genre mini games yang akan terus bertambah.", icon: Gamepad2 },
-  { eyebrow: "TRADE & CREATE", title: "Semua kebutuhan digital dalam satu tempat.", body: "Temukan marketplace, AI Center, dan tools teknologi praktis dalam satu platform.", icon: ShoppingBag },
+  { eyebrow: "TRADE & CREATE", title: "Semua kebutuhan digital dalam satu tempat.", body: "Temukan marketplace dan tools teknologi praktis dalam satu platform.", icon: ShoppingBag },
   { eyebrow: "YOUR SPACE", title: "Mulai perjalananmu.", body: "Buat akun VORTEX untuk menyimpan progres, favorit, riwayat, dan pengalamanmu.", icon: Cpu },
 ];
 
