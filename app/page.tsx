@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import WelcomeFlow from "./components/WelcomeFlow";
 import {
   ArrowRight, Gamepad2, ShoppingBag, Sparkles, Cpu, Menu, X,
   Search, Crown, Zap, ShieldCheck, Trophy, ChevronRight
@@ -23,6 +24,7 @@ export default function Home() {
 
   return (
     <main>
+      <WelcomeFlow />
       <header className="topbar">
         <a className="brand" href="#" onClick={closeMenu}>
           <span className="brand-mark">V</span>
