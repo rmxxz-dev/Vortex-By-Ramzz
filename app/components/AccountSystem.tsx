@@ -18,6 +18,7 @@ export default function AccountSystem() {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [profile, setProfile] = useState<{ username: string; role: string; avatar_url: string | null; premium_until: string | null; created_at: string | null } | null>(null);
+  const [profileMessage, setProfileMessage] = useState("");
   const [editUsername, setEditUsername] = useState("");
   const [editAvatar, setEditAvatar] = useState("");
   const [avatarFile, setAvatarFile] = useState<File | null>(null);
@@ -29,10 +30,19 @@ export default function AccountSystem() {
   }, []);
 
   useEffect(() => {
-    if (!session?.user) { setProfile(null); return; }
+    if (!session?.user) { setProfile(null); setProfileMessage(""); return; }
     let active = true;
-    supabase.from("profiles").select("username, role, avatar_url, premium_until, created_at").eq("id", session.user.id).single().then(({ data }) => {
-      if (active && data) { setProfile(data); setEditUsername(data.username); setEditAvatar(data.avatar_url || ""); }
+    setProfile(null);
+    setProfileMessage("");
+    supabase.from("profiles").select("username, role, avatar_url, premium_until, created_at").eq("id", session.user.id).single().then(({ data, error }) => {
+      if (!active) return;
+      if (error || !data) {
+        setProfileMessage("Data profil belum berhasil dimuat. Coba muat ulang halaman atau periksa konfigurasi profil Supabase.");
+        return;
+      }
+      setProfile(data);
+      setEditUsername(data.username);
+      setEditAvatar(data.avatar_url || "");
     });
     return () => { active = false; };
   }, [session?.user.id]);
@@ -140,6 +150,7 @@ export default function AccountSystem() {
               </div>
               <span className="account-kicker">VORTEX ACCOUNT ACTIVE</span>
               <h3>Selamat datang!</h3>
+              {profileMessage && <p className="account-message" role="status">{profileMessage}</p>}
               <form className="account-profile-form" onSubmit={saveProfile}>
                 <label>Username</label>
                 <div className="account-input"><UserRound size={16}/><input value={editUsername} onChange={e=>setEditUsername(e.target.value)} maxLength={20} minLength={3} required /></div>
