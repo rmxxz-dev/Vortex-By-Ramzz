@@ -11,35 +11,57 @@ export default function MemberAnnouncements() {
   const [ready, setReady] = useState(false);
   const [readIds, setReadIds] = useState<string[]>([]);
   const [showUnread, setShowUnread] = useState(false);
+  const [userId, setUserId] = useState("");
 
   useEffect(() => {
     let active = true;
-    try {
-      const saved = JSON.parse(window.localStorage.getItem("vortex-read-announcements") || "[]");
-      if (Array.isArray(saved)) setReadIds(saved.filter((id): id is string => typeof id === "string"));
-    } catch { /* Ignore malformed local preference data. */ }
+    let currentUserId = "";
 
-    async function load() {
-      const { data } = await supabase.auth.getSession();
-      const token = data.session?.access_token;
-      if (!token) {
-        if (active) { setItems([]); setReady(true); }
+    async function load(user = currentUserId) {
+      if (!user) {
+        if (active) { setItems([]); setReadIds([]); setReady(true); }
         return;
       }
       try {
+        const { data } = await supabase.auth.getSession();
+        const token = data.session?.access_token;
+        if (!token || data.session?.user.id !== user) return;
         const response = await fetch("/api/announcements", {
           headers: { Authorization: `Bearer ${token}` },
           cache: "no-store",
         });
         const result = await response.json();
-        if (active && response.ok) setItems(result.announcements || []);
-      } catch { /* Keep the page usable if notifications cannot load. */ }
-      if (active) setReady(true);
+        if (active && response.ok && currentUserId === user) setItems(Array.isArray(result.announcements) ? result.announcements : []);
+      } catch {
+        if (active) setItems([]);
+      } finally {
+        if (active && currentUserId === user) setReady(true);
+      }
     }
 
-    void load();
-    const timer = window.setInterval(() => { void load(); }, 60000);
-    const { data: listener } = supabase.auth.onAuthStateChange(() => { void load(); });
+    function applyUser(nextUserId: string) {
+      currentUserId = nextUserId;
+      setUserId(nextUserId);
+      setReady(false);
+      setShowUnread(false);
+      if (!nextUserId) {
+        setItems([]);
+        setReadIds([]);
+        setReady(true);
+        return;
+      }
+      try {
+        const saved = JSON.parse(window.localStorage.getItem("vortex-read-announcements-" + nextUserId) || "[]");
+        setReadIds(Array.isArray(saved) ? saved.filter((id): id is string => typeof id === "string") : []);
+      } catch { setReadIds([]); }
+      void load(nextUserId);
+    }
+
+    supabase.auth.getSession().then(({ data }) => {
+      if (active) applyUser(data.session?.user.id || "");
+    });
+    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => applyUser(session?.user.id || ""));
+    const timer = window.setInterval(() => { if (currentUserId) void load(currentUserId); }, 60000);
     return () => {
       active = false;
       window.clearInterval(timer);
@@ -50,21 +72,20 @@ export default function MemberAnnouncements() {
   const unreadCount = items.filter(item => !readIds.includes(item.id)).length;
   const visibleItems = items.filter(item => !showUnread || !readIds.includes(item.id));
 
+  function saveReadIds(next: string[]) {
+    setReadIds(next);
+    if (userId) window.localStorage.setItem("vortex-read-announcements-" + userId, JSON.stringify(next));
+  }
+
   function markRead(id: string) {
-    setReadIds(current => {
-      const next = current.includes(id) ? current : [...current, id];
-      window.localStorage.setItem("vortex-read-announcements", JSON.stringify(next));
-      return next;
-    });
+    if (!readIds.includes(id)) saveReadIds([...readIds, id]);
   }
 
   function markAllRead() {
-    const next = Array.from(new Set([...readIds, ...items.map(item => item.id)]));
-    setReadIds(next);
-    window.localStorage.setItem("vortex-read-announcements", JSON.stringify(next));
+    saveReadIds(Array.from(new Set([...readIds, ...items.map(item => item.id)])));
   }
 
-  if (!ready || items.length === 0) return null;
+  if (!ready || !userId || items.length === 0) return null;
 
   return (
     <section className="section member-announcements" id="notifications">
