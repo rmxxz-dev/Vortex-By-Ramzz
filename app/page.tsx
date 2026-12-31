@@ -7,6 +7,7 @@ import Marketplace from "./components/Marketplace";
 import TechnologyTools from "./components/TechnologyTools";
 import AccountSystem from "./components/AccountSystem";
 import OwnerDashboard from "./components/OwnerDashboard";
+import OwnerControlPanel from "./components/OwnerControlPanel";
 import MemberAnnouncements from "./components/MemberAnnouncements";
 import PremiumCenter from "./components/PremiumCenter";
 import {
@@ -119,6 +120,7 @@ export default function Home() {
       <AccountSystem />
       <MemberAnnouncements />
       <OwnerDashboard />
+      <OwnerControlPanel />
 
       <nav className="bottom-nav" aria-label="Navigasi utama"><a href="#" onClick={() => { setShowGames(false); window.scrollTo({top:0,behavior:"smooth"}); }} aria-label="Beranda"><Gamepad2 size={17}/><span>Beranda</span></a><button type="button" className="bottom-nav-play" onClick={() => setShowGames(true)}><Gamepad2 size={18}/><span>Gaming</span></button><a href="#marketplace" onClick={() => setShowGames(false)}><ShoppingBag size={17}/><span>Store</span></a><a href="#technology" onClick={() => setShowGames(false)}><Cpu size={17}/><span>Tools</span></a></nav>
       <footer className="footer">
