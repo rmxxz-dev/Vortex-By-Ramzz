@@ -8,6 +8,7 @@ import TechnologyTools from "./components/TechnologyTools";
 import AccountSystem from "./components/AccountSystem";
 import OwnerDashboard from "./components/OwnerDashboard";
 import OwnerControlPanel from "./components/OwnerControlPanel";
+import SiteStatusGate from "./components/SiteStatusGate";
 import MemberAnnouncements from "./components/MemberAnnouncements";
 import PremiumCenter from "./components/PremiumCenter";
 import {
@@ -32,6 +33,7 @@ export default function Home() {
 
   return (
     <main>
+      <SiteStatusGate />
       <WelcomeFlow />
       <header className="topbar">
         <a className="brand" href="#" onClick={closeMenu}>
