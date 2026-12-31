@@ -104,7 +104,7 @@ export default function Home() {
       </section>
 
       <div className="explore-strip"><div><span className="section-kicker">MORE THAN JUST PLAY</span><h3>Satu tempat untuk <span>bermain, berkarya, dan berkembang.</span></h3><p>Mulai dari mini-game singkat, berburu produk digital, sampai memakai tools yang membantu aktivitasmu. VORTEX dirancang supaya semua hal penting terasa dekat dan mudah dijelajahi.</p></div><div className="explore-points"><div><Gamepad2/><b>Main santai</b><small>Tantangan ringan kapan saja.</small></div><div><Cpu/><b>Tools praktis</b><small>Utilitas dalam satu tempat.</small></div></div></div>
-      <div className={showGames ? "game-explore-panel is-open" : "game-explore-panel"} aria-hidden={!showGames}><div className="game-panel-top"><span>VORTEX / GAMING CENTER</span><button type="button" onClick={() => setShowGames(false)}><X size={17}/> Tutup</button></div><GamingCenter /><QuickArcadePack /></div>
+      <div className={showGames ? "game-explore-panel is-open" : "game-explore-panel"} aria-hidden={!showGames}><div className="game-panel-top"><span>VORTEX / GAMING CENTER</span><button type="button" onClick={() => setShowGames(false)}><X size={17}/> Tutup</button></div><GamingCenter /></div>
 
       <Marketplace />
 
