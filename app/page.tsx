@@ -13,11 +13,11 @@ import MemberAnnouncements from "./components/MemberAnnouncements";
 import PremiumCenter from "./components/PremiumCenter";
 import {
   ArrowRight, Gamepad2, ShoppingBag, Cpu, Menu, X,
-  Search, Crown, Zap, ShieldCheck, Trophy, ChevronRight
+  Search, Crown, Zap, ShieldCheck, Trophy
 } from "lucide-react";
 
 const pillars = [
-  { icon: Gamepad2, name: "Gaming Center", desc: "Kumpulan mini games seru untuk mengisi waktu.", tag: "100+ GAMES", color: "violet", href: "#games" },
+  { icon: Gamepad2, name: "Gaming Center", desc: "Kumpulan mini games seru untuk mengisi waktu.", tag: "BATCH 01", color: "violet", href: "#games" },
   { icon: ShoppingBag, name: "Marketplace", desc: "Temukan produk digital, voucher, APK, dan layanan.", tag: "DIGITAL STORE", color: "blue", href: "#marketplace" },
   { icon: Cpu, name: "Technology", desc: "Tools praktis untuk kebutuhan digital sehari-hari.", tag: "UTILITIES", color: "cyan", href: "#technology" },
 ];
@@ -70,7 +70,7 @@ export default function Home() {
         <div className="hero-art" aria-label="Ilustrasi visual VORTEX">
           <div className="orbit orbit-a" /><div className="orbit orbit-b" />
           <div className="core-card">
-            <div className="core-top"><span className="core-dot" /><span>VORTEX SYSTEM</span><span className="live-label">● ONLINE SOON</span></div>
+            <div className="core-top"><span className="core-dot" /><span>VORTEX SYSTEM</span><span className="live-label">● SYSTEM ONLINE</span></div>
             <div className="core-v">V</div>
             <div className="core-name">VORTEX<span>BY RAMZZ</span></div>
             <div className="core-line" />
@@ -108,14 +108,6 @@ export default function Home() {
 
 
       <TechnologyTools />
-
-      <section className="section other-section">
-        <div className="section-kicker">02 / EXPLORE MORE</div>
-        <div className="mini-grid">
-          <article className="mini-card marketplace"><div className="mini-icon"><ShoppingBag /></div><span>02 / DIGITAL STORE</span><h3>Trade your way.</h3><p>Marketplace untuk produk digital, voucher, APK, dan layanan pilihan.</p><a href="#account">Segera hadir <ChevronRight size={15} /></a></article>
-          
-        </div>
-      </section>
 
       <PremiumCenter />
 
