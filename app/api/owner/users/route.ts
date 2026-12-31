@@ -20,7 +20,7 @@ async function authorize(request: NextRequest) {
 export async function GET(request: NextRequest) {
   const auth = await authorize(request);
   if ("error" in auth) return NextResponse.json({ error: auth.error }, { status: auth.status });
-  const q = (new URL(request.url).searchParams.get("q") || "").trim().slice(0, 60);
+  const q = (new URL(request.url).searchParams.get("q") || "").trim().replace(/[%,()]/g, " ").replace(/\s+/g, " ").slice(0, 60);
   let query = auth.admin.from("profiles").select("id,username,email,role,created_at").order("created_at", { ascending: false }).limit(50);
   if (q) query = query.or("username.ilike.%"+q+"%,email.ilike.%"+q+"%");
   const { data, error } = await query;
@@ -39,6 +39,11 @@ export async function PATCH(request: NextRequest) {
   if (payload.userId === auth.user.id) return NextResponse.json({ error: "Role akun Owner yang sedang digunakan tidak dapat diubah dari sesi ini." }, { status: 400 });
   const { data: target, error: targetError } = await auth.admin.from("profiles").select("id,role").eq("id", payload.userId).maybeSingle();
   if (targetError || !target) return NextResponse.json({ error: "Pengguna tidak ditemukan." }, { status: 404 });
+  if (target.role === "owner" && payload.role !== "owner") {
+    const { count, error: countError } = await auth.admin.from("profiles").select("id", { count: "exact", head: true }).eq("role", "owner");
+    if (countError) return NextResponse.json({ error: "Jumlah Owner aktif gagal diperiksa." }, { status: 500 });
+    if ((count ?? 0) <= 1) return NextResponse.json({ error: "Role Owner terakhir tidak dapat diturunkan. Tambahkan Owner lain terlebih dahulu." }, { status: 409 });
+  }
   const { error } = await auth.admin.from("profiles").update({ role: payload.role, updated_at: new Date().toISOString() }).eq("id", payload.userId);
   if (error) return NextResponse.json({ error: "Role pengguna gagal diperbarui." }, { status: 500 });
   return NextResponse.json({ success: true, userId: payload.userId, role: payload.role });
