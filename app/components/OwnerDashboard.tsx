@@ -2,10 +2,10 @@
 
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import { supabase } from "../../lib/supabase/client";
-import { Activity, Bell, CheckCircle2, Crown, ExternalLink, RefreshCw, Send, Shield, Trash2, Users, XCircle } from "lucide-react";
+import { Activity, Bell, CheckCircle2, Clock3, Crown, ExternalLink, RefreshCw, Send, Shield, ShoppingBag, Trash2, Users, XCircle } from "lucide-react";
 
 type DashboardData = {
-  stats: { total: number; owners: number; admins: number; members: number };
+  stats: { total: number; owners: number; admins: number; members: number; marketplaceOrders?: number; pendingPremium?: number };
   recentUsers: { id: string; username: string; email: string; role: string; created_at: string }[];
 };
 type Announcement = { id: string; title: string; body: string; created_at: string };
@@ -143,7 +143,7 @@ export default function OwnerDashboard() {
           <article><Users/><small>TOTAL AKUN</small><strong>{data.stats.total}</strong></article>
           <article><Crown/><small>OWNER</small><strong>{data.stats.owners}</strong></article>
           <article><Shield/><small>ADMIN</small><strong>{data.stats.admins}</strong></article>
-          <article><Activity/><small>MEMBER</small><strong>{data.stats.members}</strong></article>
+          <article><Activity/><small>MEMBER</small><strong>{data.stats.members}</strong></article>\n          <article><ShoppingBag/><small>PESANAN STORE</small><strong>{data.stats.marketplaceOrders ?? 0}</strong></article>\n          <article><Clock3/><small>PREMIUM MENUNGGU</small><strong>{data.stats.pendingPremium ?? 0}</strong></article>
         </div>
         <div className="owner-table-wrap">
           <div className="owner-table-title"><div><h3>Pengguna terbaru</h3><p>Delapan akun terakhir yang terdaftar.</p></div><span>LIVE DATA</span></div>
