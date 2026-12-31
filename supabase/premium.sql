@@ -19,6 +19,10 @@ create index if not exists premium_orders_user_created_idx
 create index if not exists premium_orders_status_created_idx
   on public.premium_orders(status, created_at desc);
 
+-- One pending Premium payment per member; prevents duplicate concurrent submissions.
+create unique index if not exists premium_orders_one_pending_per_user_idx
+  on public.premium_orders(user_id) where status = 'pending';
+
 alter table public.premium_orders enable row level security;
 drop policy if exists "Users can read their own premium orders" on public.premium_orders;
 create policy "Users can read their own premium orders"
