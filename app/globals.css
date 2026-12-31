@@ -400,3 +400,13 @@
 .owner-user-list strong{color:#f6f1ff;font-size:12px}.owner-user-list small{overflow-wrap:anywhere;color:#92899f;font-size:10px}
 .owner-user-list select{width:auto;min-width:110px;padding:8px;font-size:10px}
 @media(max-width:600px){.owner-advanced{padding:14px}.owner-control-card,.owner-user-manager{padding:13px}.owner-user-list article{align-items:flex-start}.owner-user-list select{min-width:96px}.owner-user-search button{padding:9px}.owner-advanced>.owner-table-title{align-items:flex-start}}
+
+.site-maintenance-overlay{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;overflow:auto;padding:24px;background:radial-gradient(ellipse at 50% 15%,#43266b 0%,#100b20 48%,#07060d 100%);color:#fff}
+.site-maintenance-card{width:min(100%,560px);padding:clamp(24px,5vw,44px);border:1px solid #a78bfa44;border-radius:22px;background:#151020eF;box-shadow:0 25px 90px #0009;text-align:center}
+.site-maintenance-icon{width:58px;height:58px;display:grid;place-items:center;margin:0 auto 20px;border:1px solid #a78bfa55;border-radius:18px;background:#8b5cf622;color:#d5bdff}
+.site-maintenance-card>span{color:#bba0ff;font:700 9px 'Space Grotesk';letter-spacing:2px}
+.site-maintenance-card h1{margin:15px 0;color:#fff;font:700 clamp(25px,5vw,38px)/1.2 'Space Grotesk'}
+.site-maintenance-card p{margin:0 auto 17px;color:#c4bbd3;font-size:13px;line-height:1.8;white-space:pre-wrap}
+.site-maintenance-card>small{color:#968ca6;font-size:11px}
+.site-maintenance-card>div:last-child{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:24px;color:#a99cbd;font-size:10px}
+.site-maintenance-watermark{position:fixed;bottom:12px;color:#766b87;font-size:9px;letter-spacing:1px}
