@@ -18,10 +18,7 @@ export async function POST(request:NextRequest){
  let body:any;try{body=await request.json()}catch{return NextResponse.json({error:"Data pesanan tidak valid."},{status:400});}
  if(typeof body.productId!=="string"||!/^[0-9a-f-]{36}$/i.test(body.productId))return NextResponse.json({error:"Produk tidak valid."},{status:400});
  const quantity=Number(body.quantity);if(!Number.isSafeInteger(quantity)||quantity<1||quantity>20)return NextResponse.json({error:"Jumlah pembelian harus 1–20."},{status:400});
- const {data:product,error:productError}=await admin.from("marketplace_products").select("id,price,stock,status,name").eq("id",body.productId).maybeSingle();
- if(productError||!product||product.status!=="active")return NextResponse.json({error:"Produk tidak tersedia."},{status:404});
- if(product.stock<quantity)return NextResponse.json({error:"Stok tidak mencukupi."},{status:409});
- const {data:order,error:orderError}=await admin.from("marketplace_orders").insert({user_id:data.user.id,product_id:product.id,quantity,total_amount:product.price*quantity,status:"pending"}).select("id,quantity,total_amount,status,created_at").single();
- if(orderError)return NextResponse.json({error:"Pesanan gagal dibuat. Periksa migration marketplace.sql."},{status:500});
- return NextResponse.json({order},{status:201});
+ const {data:order,error:orderError}=await admin.rpc("create_vortex_marketplace_order",{p_user_id:data.user.id,p_product_id:body.productId,p_quantity:quantity});
+ if(orderError){const message=orderError.message||"";const status=message.includes("stock")?409:message.includes("not available")?404:500;return NextResponse.json({error:status===409?"Stok tidak mencukupi.":status===404?"Produk tidak tersedia.":"Pesanan gagal dibuat. Jalankan migration marketplace.sql."},{status});}
+ return NextResponse.json({order:Array.isArray(order)?order[0]:order},{status:201});
 }
