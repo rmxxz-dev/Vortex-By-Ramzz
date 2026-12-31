@@ -10,6 +10,7 @@ type DashboardData = {
 };
 type Announcement = { id: string; title: string; body: string; created_at: string };
 type PremiumOrder = { id: string; user_id: string; username: string; email: string; package_days: number; amount: number; payment_method: string; proofUrl: string | null; created_at: string };
+type ActivityLog = { id:string; action:string; target_type:string|null; target_id:string|null; details:string|null; created_at:string };
 
 export default function OwnerDashboard() {
   const [visible, setVisible] = useState(false);
@@ -17,6 +18,7 @@ export default function OwnerDashboard() {
   const [data, setData] = useState<DashboardData | null>(null);
   const [announcements, setAnnouncements] = useState<Announcement[]>([]);
   const [premiumOrders, setPremiumOrders] = useState<PremiumOrder[]>([]);
+  const [activityLogs, setActivityLogs] = useState<ActivityLog[]>([]);
   const [reviewing, setReviewing] = useState("");
   const [title, setTitle] = useState("");
   const [body, setBody] = useState("");
@@ -49,6 +51,10 @@ export default function OwnerDashboard() {
       const announcementResult = await announcementResponse.json();
       if (announcementResponse.ok) setAnnouncements(announcementResult.announcements || []);
       else { setAnnouncements([]); setError(announcementResult.error || "Jalankan SQL pengumuman di Supabase untuk mengaktifkan notifikasi."); }
+      const activityResponse = await fetch("/api/owner/activity", { headers, cache: "no-store" });
+      const activityResult = await activityResponse.json();
+      if (activityResponse.ok) setActivityLogs(activityResult.logs || []);
+      else setActivityLogs([]);
       const premiumResponse = await fetch("/api/owner/premium-orders", { headers, cache: "no-store" });
       const premiumResult = await premiumResponse.json();
       if (premiumResponse.ok) setPremiumOrders(premiumResult.orders || []);
@@ -145,6 +151,10 @@ export default function OwnerDashboard() {
             <thead><tr><th>USERNAME</th><th>EMAIL</th><th>ROLE</th><th>TERDAFTAR</th></tr></thead>
             <tbody>{data.recentUsers.map(user => <tr key={user.id}><td>@{user.username}</td><td>{user.email}</td><td><span className={"owner-role " + user.role}>{user.role}</span></td><td>{new Date(user.created_at).toLocaleDateString("id-ID")}</td></tr>)}</tbody>
           </table></div>
+        </div>
+        <div className="owner-activity-panel">
+          <div className="owner-table-title"><div><h3><Activity size={18}/> Log Aktivitas Owner</h3><p>Catatan tindakan administratif terbaru di VORTEX.</p></div><span>{activityLogs.length} LOG</span></div>
+          {activityLogs.length===0 ? <p className="owner-empty">Belum ada aktivitas tercatat.</p> : <div className="owner-activity-list">{activityLogs.map(log=><article key={log.id}><span className="owner-activity-dot"/><div><strong>{log.details || log.action}</strong><small>{log.action.replaceAll("_"," ")} · {new Date(log.created_at).toLocaleString("id-ID")}</small></div></article>)}</div>}
         </div>
         <div className="owner-premium-orders">
           <div className="owner-table-title"><div><h3><Crown size={18}/> Verifikasi Premium</h3><p>Periksa bukti transfer. Persetujuan akan menambahkan masa Premium secara otomatis.</p></div><span>{premiumOrders.length} MENUNGGU</span></div>
