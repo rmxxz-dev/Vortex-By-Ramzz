@@ -46,7 +46,8 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Bukti pembayaran belum ditemukan. Unggah ulang bukti pembayaran." }, { status: 400 });
   }
 
-  const { data: pending } = await auth.admin.from("premium_orders").select("id").eq("user_id", auth.user.id).eq("status", "pending").limit(1);
+  const { data: pending, error: pendingError } = await auth.admin.from("premium_orders").select("id").eq("user_id", auth.user.id).eq("status", "pending").limit(1);
+  if (pendingError) return NextResponse.json({ error: "Status pesanan Premium gagal diperiksa. Coba lagi beberapa saat." }, { status: 500 });
   if (pending?.length) return NextResponse.json({ error: "Masih ada pesanan Premium yang menunggu verifikasi. Tunggu keputusan Owner terlebih dahulu." }, { status: 409 });
 
   const { data, error } = await auth.admin.from("premium_orders").insert({
