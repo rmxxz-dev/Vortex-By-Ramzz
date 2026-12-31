@@ -186,7 +186,7 @@ export default function AccountSystem() {
                 {mode !== "forgot" && <label>Password<div className="account-input"><LockKeyhole size={16}/><input type="password" value={password} onChange={e=>setPassword(e.target.value)} placeholder="Minimal 8 karakter" autoComplete={mode === "login" ? "current-password" : "new-password"} required minLength={8}/></div></label>}
                 {(mode === "register" || mode === "reset") && <label>Konfirmasi password<div className="account-input"><LockKeyhole size={16}/><input type="password" value={confirmPassword} onChange={e=>setConfirmPassword(e.target.value)} placeholder="Ulangi password" autoComplete="new-password" required minLength={8}/></div></label>}
                 {mode === "login" && <button className="account-forgot" type="button" onClick={()=>{setMode("forgot");setMessage("");}}>Lupa password?</button>}
-                <button className="account-submit" disabled={busy} type="submit">{busy ? "Memproses..." : mode === "login" ? "Login" : mode === "register" ? "Buat akun" : "Kirim tautan pemulihan"}</button>
+                <button className="account-submit" disabled={busy} type="submit">{busy ? "Memproses..." : mode === "login" ? "Login" : mode === "register" ? "Buat akun" : mode === "reset" ? "Simpan password baru" : "Kirim tautan pemulihan"}</button>
               </form>
               {message && <p className="account-message" role="status">{message}</p>}
               {mode === "forgot" && <button className="account-forgot" type="button" onClick={()=>{setMode("login");setMessage("");}}>Kembali ke login</button>}
