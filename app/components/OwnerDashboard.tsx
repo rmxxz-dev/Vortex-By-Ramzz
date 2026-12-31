@@ -36,7 +36,7 @@ export default function OwnerDashboard() {
       if (roleError) throw new Error("Gagal membaca role akun dari Supabase: " + roleError.message);
       if (profile?.role !== "owner") {
         setVisible(false); setData(null);
-        setError("Role akun yang terbaca adalah: " + (profile?.role || "tidak ditemukan") + ". Akun ini belum memiliki akses Owner.");
+        setError("");
         return;
       }
       setVisible(true);
@@ -120,8 +120,7 @@ export default function OwnerDashboard() {
     } catch (e) { setError(e instanceof Error ? e.message : "Terjadi kesalahan."); }
   }
 
-  if (!visible && !loading && !error && !checkingRole) return null;
-  if (checkingRole && !visible && !error) return <section className="section owner-dashboard" id="owner-dashboard"><p>Memeriksa akses Owner...</p></section>;
+  if (!visible) return null;
 
   return (
     <section className="section owner-dashboard" id="owner-dashboard">
