@@ -124,6 +124,7 @@ export default function Home() {
         <p>Play. Trade. Create. Explore.</p>
         <span>© 2026 VORTEX By ramzz. All rights reserved.</span>
       </footer>
+      <div className="site-watermark">Website dibuat oleh ramzz</div>
     </main>
   );
 }
