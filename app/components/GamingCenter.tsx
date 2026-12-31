@@ -37,7 +37,8 @@ export default function GamingCenter(){
  const [tiles,setTiles]=useState(newTiles()),[mergeScore,setMergeScore]=useState(0),[bestMerge,setBestMerge]=useState(0),[bestTower,setBestTower]=useState(0),[scoresReady,setScoresReady]=useState(false);
  const [tubes,setTubes]=useState([[0,1,2,0],[1,2,0,1],[2,0,1,2],[]]),[moves,setMoves]=useState(0),[from,setFrom]=useState<number|null>(null);
  const [tower,setTower]=useState(0),[stackPos,setStackPos]=useState(-8),[stackDir,setStackDir]=useState(1),[stackWidth,setStackWidth]=useState(5),[stackStarted,setStackStarted]=useState(false),[stackGameOver,setStackGameOver]=useState(false);
- const [linePath,setLinePath]=useState<number[]>([]),[lineDone,setLineDone]=useState(false),[lineMessage,setLineMessage]=useState("");\n  const [pixelCells,setPixelCells]=useState<boolean[]>(Array(9).fill(false)),[pixelDone,setPixelDone]=useState(false);
+ const [linePath,setLinePath]=useState<number[]>([]),[lineDone,setLineDone]=useState(false),[lineMessage,setLineMessage]=useState("");
+  const [pixelCells,setPixelCells]=useState<boolean[]>(Array(9).fill(false)),[pixelDone,setPixelDone]=useState(false);
  useEffect(()=>{try{setBestMerge(Number(localStorage.getItem("vortex-best-merge")||0));setBestTower(Number(localStorage.getItem("vortex-best-tower")||0));}catch{}setScoresReady(true);},[]);
  useEffect(()=>{if(!scoresReady)return;if(mergeScore>bestMerge){setBestMerge(mergeScore);localStorage.setItem("vortex-best-merge",String(mergeScore));}},[mergeScore,bestMerge,scoresReady]);
  useEffect(()=>{if(!scoresReady)return;if(tower>bestTower){setBestTower(tower);localStorage.setItem("vortex-best-tower",String(tower));}},[tower,bestTower,scoresReady]);
@@ -50,7 +51,8 @@ export default function GamingCenter(){
  const tubeSolved=tubes.slice(0,3).every(t=>t.length===4&&t.every(v=>v===t[0]));
  const points=[{x:50,y:12},{x:18,y:42},{x:82,y:42},{x:30,y:82},{x:70,y:82}];
  const edges=[[0,1],[0,2],[1,2],[1,3],[2,4],[3,4]];
- function togglePixel(i:number){if(pixelDone)return;const next=pixelCells.map((value,index)=>index===i?!value:value);setPixelCells(next);if(next.every((value,index)=>value===[0,2,4,6,8].includes(index)))setPixelDone(true);}\n function togglePoint(i:number){if(linePath.includes(i)||lineDone)return;if(linePath.length>0&&!edges.some(([a,b])=>(a===linePath[linePath.length-1]&&b===i)||(b===linePath[linePath.length-1]&&a===i))){setLineMessage("Titik ini tidak terhubung langsung. Pilih titik yang tersambung dengan titik terakhir.");return;}const next=[...linePath,i];setLinePath(next);setLineMessage("");if(next.length===5)setLineDone(true);}
+ function togglePixel(i:number){if(pixelDone)return;const next=pixelCells.map((value,index)=>index===i?!value:value);setPixelCells(next);if(next.every((value,index)=>value===[0,2,4,6,8].includes(index)))setPixelDone(true);}
+ function togglePoint(i:number){if(linePath.includes(i)||lineDone)return;if(linePath.length>0&&!edges.some(([a,b])=>(a===linePath[linePath.length-1]&&b===i)||(b===linePath[linePath.length-1]&&a===i))){setLineMessage("Titik ini tidak terhubung langsung. Pilih titik yang tersambung dengan titik terakhir.");return;}const next=[...linePath,i];setLinePath(next);setLineMessage("");if(next.length===5)setLineDone(true);}
  return <section className="section gaming-section" id="games">
   <div className="section-kicker">01 / GAMING CENTER</div>
   <div className="section-heading"><div><h2>Ready, set, <span>play.</span></h2><p>Mini-game modern yang ringan, interaktif, dan nyaman dimainkan di HP. Pilih tantanganmu!</p></div><span className="count-pill"><Gamepad2 size={15}/> 4 MINI GAMES · BATCH 01</span></div>
