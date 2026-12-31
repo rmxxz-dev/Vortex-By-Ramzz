@@ -410,3 +410,5 @@
 .site-maintenance-card>small{color:#968ca6;font-size:11px}
 .site-maintenance-card>div:last-child{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:24px;color:#a99cbd;font-size:10px}
 .site-maintenance-watermark{position:fixed;bottom:12px;color:#766b87;font-size:9px;letter-spacing:1px}
+
+.account-avatar-upload{min-height:43px;display:flex;align-items:center;gap:9px;padding:10px 12px;border:1px dashed #9d7ae8;border-radius:8px;background:#171127;color:#c9b2ff;font-size:11px;cursor:pointer}.account-avatar-upload input{width:100%;min-width:0;color:#a99fbd;font-size:10px}.account-avatar-upload input::file-selector-button{margin-right:10px;padding:7px 10px;border:0;border-radius:6px;background:#6840a5;color:#fff;font-weight:700;cursor:pointer}
