@@ -143,7 +143,9 @@ export default function OwnerDashboard() {
           <article><Users/><small>TOTAL AKUN</small><strong>{data.stats.total}</strong></article>
           <article><Crown/><small>OWNER</small><strong>{data.stats.owners}</strong></article>
           <article><Shield/><small>ADMIN</small><strong>{data.stats.admins}</strong></article>
-          <article><Activity/><small>MEMBER</small><strong>{data.stats.members}</strong></article>\n          <article><ShoppingBag/><small>PESANAN STORE</small><strong>{data.stats.marketplaceOrders ?? 0}</strong></article>\n          <article><Clock3/><small>PREMIUM MENUNGGU</small><strong>{data.stats.pendingPremium ?? 0}</strong></article>
+          <article><Activity/><small>MEMBER</small><strong>{data.stats.members}</strong></article>
+          <article><ShoppingBag/><small>PESANAN STORE</small><strong>{data.stats.marketplaceOrders ?? 0}</strong></article>
+          <article><Clock3/><small>PREMIUM MENUNGGU</small><strong>{data.stats.pendingPremium ?? 0}</strong></article>
         </div>
         <div className="owner-table-wrap">
           <div className="owner-table-title"><div><h3>Pengguna terbaru</h3><p>Delapan akun terakhir yang terdaftar.</p></div><span>LIVE DATA</span></div>
