@@ -57,7 +57,8 @@ export async function GET(request: NextRequest) {
       owners: owners.count ?? 0,
       admins: admins.count ?? 0,
       members: members.count ?? 0,
-      marketplaceOrders: marketplaceOrders.error ? 0 : marketplaceOrders.count ?? 0,\n      pendingPremium: pendingPremium.error ? 0 : pendingPremium.count ?? 0,
+      marketplaceOrders: marketplaceOrders.error ? 0 : marketplaceOrders.count ?? 0,
+      pendingPremium: pendingPremium.error ? 0 : pendingPremium.count ?? 0,
     },
     recentUsers: recent.data ?? [],
   });
