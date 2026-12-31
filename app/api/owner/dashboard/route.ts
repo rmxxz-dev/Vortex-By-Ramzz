@@ -36,7 +36,7 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: `Role akun saat ini: ${requester?.role || "belum ada"}. Dashboard hanya untuk role owner.` }, { status: 403 });
   }
 
-  const [all, owners, admins, members, recent] = await Promise.all([
+  const [all, owners, admins, members, recent, marketplaceOrders, pendingPremium] = await Promise.all([
     admin.from("profiles").select("id", { count: "exact", head: true }),
     admin.from("profiles").select("id", { count: "exact", head: true }).eq("role", "owner"),
     admin.from("profiles").select("id", { count: "exact", head: true }).eq("role", "admin"),
@@ -54,7 +54,7 @@ export async function GET(request: NextRequest) {
       total: all.count ?? 0,
       owners: owners.count ?? 0,
       admins: admins.count ?? 0,
-      members: members.count ?? 0,
+      members: members.count ?? 0,\n      marketplaceOrders: marketplaceOrders.error ? 0 : marketplaceOrders.count ?? 0,\n      pendingPremium: pendingPremium.error ? 0 : pendingPremium.count ?? 0,
     },
     recentUsers: recent.data ?? [],
   });
