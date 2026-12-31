@@ -29,6 +29,7 @@ export async function POST(request:NextRequest){
  const payload={name,category,description,price,stock,product_type:type,status:body.status==="draft"?"draft":"active",created_by:auth.user.id,updated_at:new Date().toISOString()};
  const {data,error}=await auth.admin.from("marketplace_products").insert(payload).select("*").single();
  if(error)return NextResponse.json({error:"Produk gagal disimpan."},{status:500});
+ await auth.admin.from("owner_activity_logs").insert({actor_id:auth.user.id,action:"marketplace_product_created",target_type:"product",target_id:data.id,details:"Produk diterbitkan: "+name});
  return NextResponse.json({product:data},{status:201});
 }
 export async function PATCH(request:NextRequest){
