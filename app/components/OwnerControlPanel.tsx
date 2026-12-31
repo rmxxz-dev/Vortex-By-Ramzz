@@ -39,7 +39,11 @@ export default function OwnerControlPanel() {
     finally { setBusy(false); }
   }, [token]);
 
-  useEffect(() => { void load(); }, [load]);
+  useEffect(() => {
+    void load();
+    const { data: listener } = supabase.auth.onAuthStateChange(() => { void load(); });
+    return () => listener.subscription.unsubscribe();
+  }, [load]);
 
   async function saveControl() {
     setBusy(true); setError(""); setNotice("");
