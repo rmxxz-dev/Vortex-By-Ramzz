@@ -209,6 +209,10 @@ revoke all on public.announcements from anon, authenticated;
 grant select on public.announcements to authenticated;
 -- Inserts and deletes are performed only by the server after verifying the Owner role.
 
+-- Server-side routes use the service role for Owner publishing and member reads.
+grant usage on schema public to service_role;
+grant all privileges on table public.announcements to service_role;
+
 -- =========================================
 -- OWNER CONTROLS & AUDIT LOG
 -- =========================================
