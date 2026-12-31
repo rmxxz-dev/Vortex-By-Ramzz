@@ -83,3 +83,5 @@ end;
 $$;
 revoke all on function public.update_vortex_marketplace_order_status(uuid,text) from public,anon,authenticated;
 grant execute on function public.update_vortex_marketplace_order_status(uuid,text) to service_role;
+
+alter table public.marketplace_orders add column if not exists delivery_details text;
