@@ -3,7 +3,6 @@
 import { useState } from "react";
 import WelcomeFlow from "./components/WelcomeFlow";
 import GamingCenter from "./components/GamingCenter";
-import QuickArcadePack from "./components/QuickArcadePack";
 import Marketplace from "./components/Marketplace";
 import TechnologyTools from "./components/TechnologyTools";
 import AccountSystem from "./components/AccountSystem";
