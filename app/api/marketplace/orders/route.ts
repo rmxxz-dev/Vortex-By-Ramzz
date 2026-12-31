@@ -6,7 +6,7 @@ export async function GET(request:NextRequest){
  if(!url||!key||!token)return NextResponse.json({error:"Login diperlukan."},{status:401});
  const admin=createClient(url,key,{auth:{autoRefreshToken:false,persistSession:false}}),{data,error}=await admin.auth.getUser(token);
  if(error||!data.user)return NextResponse.json({error:"Sesi tidak valid."},{status:401});
- const {data:orders,error:orderError}=await admin.from("marketplace_orders").select("id,product_id,quantity,total_amount,status,created_at,marketplace_products(name,category)").eq("user_id",data.user.id).order("created_at",{ascending:false}).limit(50);
+ const {data:orders,error:orderError}=await admin.from("marketplace_orders").select("id,product_id,quantity,total_amount,status,delivery_details,created_at,marketplace_products(name,category)").eq("user_id",data.user.id).order("created_at",{ascending:false}).limit(50);
  if(orderError)return NextResponse.json({error:"Riwayat pesanan belum tersedia. Jalankan migration marketplace.sql."},{status:500});
  return NextResponse.json({orders:orders||[]},{headers:{"Cache-Control":"no-store"}});
 }
