@@ -19,3 +19,17 @@ on conflict (id) do nothing;
 
 grant usage on schema public to service_role;
 grant select, insert, update, delete on public.profiles to service_role;
+
+create table if not exists public.owner_activity_logs (
+ id uuid primary key default gen_random_uuid(),
+ actor_id uuid references auth.users(id) on delete set null,
+ action text not null,
+ target_type text,
+ target_id text,
+ details text,
+ created_at timestamptz not null default now()
+);
+alter table public.owner_activity_logs enable row level security;
+revoke all on public.owner_activity_logs from anon,authenticated;
+grant all privileges on public.owner_activity_logs to service_role;
+create index if not exists owner_activity_logs_created_idx on public.owner_activity_logs(created_at desc);
