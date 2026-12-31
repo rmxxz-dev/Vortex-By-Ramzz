@@ -46,9 +46,9 @@ export async function GET(request: NextRequest) {
     admin.from("premium_orders").select("id", { count: "exact", head: true }).eq("status", "pending"),
   ]);
 
-  const queryError = all.error || owners.error || admins.error || members.error || recent.error;
+  const queryError = all.error || owners.error || admins.error || members.error || recent.error || marketplaceOrders.error || pendingPremium.error;
   if (queryError) {
-    return NextResponse.json({ error: "Gagal mengambil data dashboard." }, { status: 500 });
+    return NextResponse.json({ error: "Gagal mengambil data dashboard. Pastikan migration Marketplace dan Premium sudah dijalankan dengan benar." }, { status: 500 });
   }
 
   return NextResponse.json({
@@ -57,8 +57,8 @@ export async function GET(request: NextRequest) {
       owners: owners.count ?? 0,
       admins: admins.count ?? 0,
       members: members.count ?? 0,
-      marketplaceOrders: marketplaceOrders.error ? 0 : marketplaceOrders.count ?? 0,
-      pendingPremium: pendingPremium.error ? 0 : pendingPremium.count ?? 0,
+      marketplaceOrders: marketplaceOrders.count ?? 0,
+      pendingPremium: pendingPremium.count ?? 0,
     },
     recentUsers: recent.data ?? [],
   });
