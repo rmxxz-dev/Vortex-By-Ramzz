@@ -59,3 +59,27 @@ end;
 $$;
 revoke all on function public.create_vortex_marketplace_order(uuid,uuid,integer) from public,anon,authenticated;
 grant execute on function public.create_vortex_marketplace_order(uuid,uuid,integer) to service_role;
+
+-- Restore reserved stock when an unfinished order is cancelled or rejected.
+create or replace function public.update_vortex_marketplace_order_status(
+ p_order_id uuid, p_status text
+) returns void
+language plpgsql security definer set search_path = ''
+as $$
+declare v_order public.marketplace_orders%rowtype;
+begin
+ if p_status not in ('processing','completed','cancelled','rejected') then
+   raise exception 'invalid status';
+ end if;
+ select * into v_order from public.marketplace_orders where id=p_order_id for update;
+ if not found then raise exception 'order not found'; end if;
+ if v_order.status not in ('pending','processing') then raise exception 'already finalized'; end if;
+ if p_status in ('cancelled','rejected') then
+   update public.marketplace_products set stock=stock+v_order.quantity,updated_at=now()
+   where id=v_order.product_id;
+ end if;
+ update public.marketplace_orders set status=p_status,updated_at=now() where id=p_order_id;
+end;
+$$;
+revoke all on function public.update_vortex_marketplace_order_status(uuid,text) from public,anon,authenticated;
+grant execute on function public.update_vortex_marketplace_order_status(uuid,text) to service_role;
