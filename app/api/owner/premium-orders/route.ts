@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 
 export const dynamic = "force-dynamic";
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 async function authorize(request: NextRequest) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -26,11 +27,12 @@ export async function GET(request: NextRequest) {
   if (error) return NextResponse.json({ error: "Daftar pembayaran belum tersedia. Jalankan migration premium.sql." }, { status: 500 });
 
   const orders = await Promise.all((data || []).map(async order => {
-    const [{ data: profile }, { data: signed }] = await Promise.all([
+    const [profileResult, signedResult] = await Promise.all([
       auth.admin.from("profiles").select("username,email").eq("id", order.user_id).maybeSingle(),
       auth.admin.storage.from("premium-proofs").createSignedUrl(order.proof_path, 300),
     ]);
-    return { ...order, username: profile?.username || "member", email: profile?.email || "", proofUrl: signed?.signedUrl || null };
+    if (profileResult.error) throw new Error("Profil pemesan gagal dimuat.");
+    return { ...order, username: profileResult.data?.username || "member", email: profileResult.data?.email || "", proofUrl: signedResult.error ? null : signedResult.data?.signedUrl || null };
   }));
   return NextResponse.json({ orders }, { headers: { "Cache-Control": "no-store" } });
 }
@@ -40,7 +42,7 @@ export async function PATCH(request: NextRequest) {
   if ("error" in auth) return NextResponse.json({ error: auth.error }, { status: auth.status });
   let payload: { orderId?: string; action?: string };
   try { payload = await request.json(); } catch { return NextResponse.json({ error: "Data review tidak valid." }, { status: 400 }); }
-  if (!payload.orderId || !/^[0-9a-f-]{36}$/i.test(payload.orderId) || !["approve", "reject"].includes(payload.action || "")) {
+  if (!payload.orderId || !UUID.test(payload.orderId) || !["approve", "reject"].includes(payload.action || "")) {
     return NextResponse.json({ error: "Pilihan verifikasi tidak valid." }, { status: 400 });
   }
   const { data, error } = await auth.admin.rpc("review_vortex_premium_order", {
