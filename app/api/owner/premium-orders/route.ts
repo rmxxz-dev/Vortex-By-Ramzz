@@ -11,7 +11,8 @@ async function authorize(request: NextRequest) {
   const admin = createClient(url, key, { auth: { autoRefreshToken: false, persistSession: false } });
   const { data, error } = await admin.auth.getUser(token);
   if (error || !data.user) return { error: "Sesi tidak valid.", status: 401 as const };
-  const { data: profile } = await admin.from("profiles").select("role").eq("id", data.user.id).maybeSingle();
+  const { data: profile, error: profileError } = await admin.from("profiles").select("role").eq("id", data.user.id).maybeSingle();
+  if (profileError) return { error: "Hak akses Owner gagal diverifikasi.", status: 500 as const };
   if (profile?.role !== "owner") return { error: "Akses khusus Owner.", status: 403 as const };
   return { admin, user: data.user };
 }
