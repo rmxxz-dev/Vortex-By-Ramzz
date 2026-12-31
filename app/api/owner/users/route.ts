@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 
 export const dynamic = "force-dynamic";
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 async function authorize(request: NextRequest) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -33,7 +34,7 @@ export async function PATCH(request: NextRequest) {
   if ("error" in auth) return NextResponse.json({ error: auth.error }, { status: auth.status });
   let payload: { userId?: string; role?: string };
   try { payload = await request.json(); } catch { return NextResponse.json({ error: "Format data tidak valid." }, { status: 400 }); }
-  if (!payload.userId || !/^[0-9a-f-]{36}$/i.test(payload.userId) || !["owner","admin","member"].includes(payload.role || "")) {
+  if (!payload.userId || !UUID.test(payload.userId) || !["owner","admin","member"].includes(payload.role || "")) {
     return NextResponse.json({ error: "Pengguna atau role tidak valid." }, { status: 400 });
   }
   if (payload.userId === auth.user.id) return NextResponse.json({ error: "Role akun Owner yang sedang digunakan tidak dapat diubah dari sesi ini." }, { status: 400 });
