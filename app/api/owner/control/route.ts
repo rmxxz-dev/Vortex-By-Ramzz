@@ -38,5 +38,6 @@ export async function PUT(request: NextRequest) {
     id: 1, is_active: payload.is_active, reason, message, updated_at: new Date().toISOString(), updated_by: auth.user.id,
   }).select("is_active,reason,message,updated_at").single();
   if (error) return NextResponse.json({ error: "Pengaturan website gagal disimpan." }, { status: 500 });
+  await auth.admin.from("owner_activity_logs").insert({actor_id:auth.user.id,action:"site_control_updated",target_type:"site",target_id:"1",details:payload.is_active?"Website diaktifkan":"Website dinonaktifkan: "+reason});
   return NextResponse.json({ control: data });
 }
