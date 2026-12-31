@@ -36,6 +36,7 @@ export async function POST(request: NextRequest) {
   if (!title || !body || title.length > 90 || body.length > 1200) return NextResponse.json({ error: "Judul wajib diisi (maksimal 90 karakter) dan isi wajib diisi (maksimal 1.200 karakter)." }, { status: 400 });
   const { data, error } = await auth.admin.from("announcements").insert({ title, body, created_by: auth.user.id }).select("id,title,body,created_at").single();
   if (error) return NextResponse.json({ error: "Pengumuman gagal disimpan." }, { status: 500 });
+  await auth.admin.from("owner_activity_logs").insert({ actor_id: auth.user.id, action: "announcement_published", target_type: "announcement", target_id: data.id, details: "Pengumuman diterbitkan: " + title });
   return NextResponse.json({ announcement: data }, { status: 201 });
 }
 
@@ -48,5 +49,6 @@ export async function DELETE(request: NextRequest) {
   if (typeof payload.id !== "string" || !/^[0-9a-f-]{36}$/i.test(payload.id)) return NextResponse.json({ error: "ID pengumuman tidak valid." }, { status: 400 });
   const { error } = await auth.admin.from("announcements").delete().eq("id", payload.id);
   if (error) return NextResponse.json({ error: "Pengumuman gagal dihapus." }, { status: 500 });
+  await auth.admin.from("owner_activity_logs").insert({ actor_id: auth.user.id, action: "announcement_deleted", target_type: "announcement", target_id: payload.id, details: "Pengumuman dihapus" });
   return NextResponse.json({ success: true });
 }
