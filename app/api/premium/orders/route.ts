@@ -53,6 +53,7 @@ export async function POST(request: NextRequest) {
     user_id: auth.user.id, package_days: days, amount: PLANS[days],
     payment_method: method, proof_path: proofPath, status: "pending",
   }).select("id,package_days,amount,payment_method,status,created_at").single();
+  if (error?.code === "23505") return NextResponse.json({ error: "Masih ada pesanan Premium yang menunggu verifikasi. Tunggu keputusan Owner terlebih dahulu." }, { status: 409 });
   if (error) return NextResponse.json({ error: "Pesanan gagal disimpan. Pastikan migration premium.sql sudah dijalankan." }, { status: 500 });
   return NextResponse.json({ order: data }, { status: 201 });
 }
