@@ -33,3 +33,29 @@ grant all privileges on public.marketplace_products,public.marketplace_orders to
 create index if not exists marketplace_products_status_created_idx on public.marketplace_products(status,created_at desc);
 create index if not exists marketplace_orders_user_created_idx on public.marketplace_orders(user_id,created_at desc);
 create index if not exists marketplace_orders_status_created_idx on public.marketplace_orders(status,created_at desc);
+
+-- Atomic stock reservation when an order is created.
+create or replace function public.create_vortex_marketplace_order(
+ p_user_id uuid, p_product_id uuid, p_quantity integer
+) returns table(id uuid, quantity integer, total_amount bigint, status text, created_at timestamptz)
+language plpgsql security definer set search_path = ''
+as $$
+declare v_product public.marketplace_products%rowtype;
+begin
+ if p_quantity is null or p_quantity < 1 or p_quantity > 20 then
+   raise exception 'invalid quantity';
+ end if;
+ select * into v_product from public.marketplace_products
+ where id=p_product_id and status='active' for update;
+ if not found then raise exception 'product not available'; end if;
+ if v_product.stock < p_quantity then raise exception 'insufficient stock'; end if;
+ update public.marketplace_products set stock=stock-p_quantity,updated_at=now()
+ where marketplace_products.id=p_product_id;
+ return query
+ insert into public.marketplace_orders(user_id,product_id,quantity,total_amount,status)
+ values(p_user_id,p_product_id,p_quantity,v_product.price*p_quantity,'pending')
+ returning marketplace_orders.id,marketplace_orders.quantity,marketplace_orders.total_amount,marketplace_orders.status,marketplace_orders.created_at;
+end;
+$$;
+revoke all on function public.create_vortex_marketplace_order(uuid,uuid,integer) from public,anon,authenticated;
+grant execute on function public.create_vortex_marketplace_order(uuid,uuid,integer) to service_role;
