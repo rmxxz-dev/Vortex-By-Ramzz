@@ -10,7 +10,7 @@ const games = [
   {id:"stack" as const,title:"Tower Rush",category:"Arcade",desc:"Jatuhkan balok tepat di atas menara dan bangun setinggi mungkin.",tag:"STACK CHALLENGE",icon:Layers3,cls:"stack"},
   {id:"line" as const,title:"One Line",category:"Brain",desc:"Hubungkan semua titik dalam satu jalur tanpa mengulang garis.",tag:"ONE-LINE PUZZLE",icon:CircleDot,cls:"line"},
 ];
-const categories=["Semua","Arcade","Puzzle","Brain","Racing","Casual","Strategy","Board Games","Reflex","Multiplayer"];
+const categories=["Semua",...Array.from(new Set(games.map(game=>game.category)))];
 const colors=["#a879ff","#49c8e8","#ff8cc8","#f4c45e"];
 
 function newTiles(){return [0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,2];}
