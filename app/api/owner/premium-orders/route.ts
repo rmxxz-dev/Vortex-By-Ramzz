@@ -46,5 +46,6 @@ export async function PATCH(request: NextRequest) {
     p_order_id: payload.orderId, p_action: payload.action, p_reviewer_id: auth.user.id,
   });
   if (error) return NextResponse.json({ error: error.message.includes("already reviewed") ? "Pesanan sudah diproses." : "Verifikasi gagal diproses." }, { status: 409 });
+  await auth.admin.from("owner_activity_logs").insert({ actor_id: auth.user.id, action: "premium_order_" + payload.action, target_type: "premium_order", target_id: payload.orderId, details: payload.action === "approve" ? "Pembayaran Premium disetujui" : "Pembayaran Premium ditolak" });
   return NextResponse.json({ success: true, premiumUntil: data || null });
 }
