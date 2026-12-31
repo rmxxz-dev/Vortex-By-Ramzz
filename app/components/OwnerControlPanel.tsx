@@ -102,7 +102,7 @@ export default function OwnerControlPanel() {
       <div className="owner-table-title"><div><h3><Users size={18}/> Manajemen pengguna</h3><p>Cari akun dan atur role Owner, Admin, atau Member.</p></div><span>{users.length} DITAMPILKAN</span></div>
       <div className="owner-user-search"><input value={query} onChange={e => setQuery(e.target.value)} onKeyDown={e => { if (e.key === "Enter") void searchUsers(); }} placeholder="Cari username atau email..."/><button type="button" onClick={() => void searchUsers()} disabled={busy}><Search size={15}/> Cari</button></div>
       <div className="owner-user-list">{users.map(user => <article key={user.id}><div><strong>@{user.username}</strong><small>{user.email}</small></div><select aria-label={"Role @" + user.username} value={user.role} disabled={savingUser === user.id} onChange={e => void changeRole(user, e.target.value)}><option value="member">Member</option><option value="admin">Admin</option><option value="owner">Owner</option></select></article>)}</div>
-      <p className="owner-help">Demi keamanan, role akun Owner yang sedang digunakan tidak dapat diubah dari sesi ini.</p>
+      <p className="owner-help">Keamanan role aktif: sesi Owner yang sedang digunakan tidak dapat menurunkan role sendiri, dan Owner terakhir tidak dapat diturunkan.</p>
     </section>
   </div>;
 }
