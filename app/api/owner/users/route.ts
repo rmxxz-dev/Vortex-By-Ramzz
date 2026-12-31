@@ -46,5 +46,6 @@ export async function PATCH(request: NextRequest) {
   }
   const { error } = await auth.admin.from("profiles").update({ role: payload.role, updated_at: new Date().toISOString() }).eq("id", payload.userId);
   if (error) return NextResponse.json({ error: "Role pengguna gagal diperbarui." }, { status: 500 });
+  await auth.admin.from("owner_activity_logs").insert({actor_id:auth.user.id,action:"role_updated",target_type:"user",target_id:payload.userId,details:"Role diubah menjadi "+payload.role});
   return NextResponse.json({ success: true, userId: payload.userId, role: payload.role });
 }
