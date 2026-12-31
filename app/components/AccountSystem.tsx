@@ -3,7 +3,7 @@
 import { FormEvent, useEffect, useState } from "react";
 import { supabase } from "../../lib/supabase/client";
 import type { Session } from "@supabase/supabase-js";
-import { LockKeyhole, Mail, UserRound, LogIn, UserPlus, LogOut, ShieldCheck } from "lucide-react";
+import { LockKeyhole, Mail, UserRound, LogIn, UserPlus, LogOut, ShieldCheck, Upload } from "lucide-react";
 
 type Mode = "login" | "register" | "forgot";
 
@@ -20,6 +20,7 @@ export default function AccountSystem() {
   const [profile, setProfile] = useState<{ username: string; role: string; avatar_url: string | null; premium_until: string | null; created_at: string | null } | null>(null);
   const [editUsername, setEditUsername] = useState("");
   const [editAvatar, setEditAvatar] = useState("");
+  const [avatarFile, setAvatarFile] = useState<File | null>(null);
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => setSession(data.session));
@@ -40,11 +41,25 @@ export default function AccountSystem() {
     event.preventDefault();
     const value = editUsername.trim();
     if (!/^[a-zA-Z0-9_]{3,20}$/.test(value)) { setMessage("Username harus 3–20 karakter, huruf, angka, atau garis bawah."); return; }
+    if (avatarFile && (!["image/jpeg", "image/png", "image/webp"].includes(avatarFile.type) || avatarFile.size > 3 * 1024 * 1024)) {
+      setMessage("Foto profil harus JPG, PNG, atau WEBP maksimal 3 MB."); return;
+    }
     setBusy(true); setMessage("");
-    const { data, error } = await supabase.from("profiles").update({ username: value, avatar_url: editAvatar.trim() || null, updated_at: new Date().toISOString() }).eq("id", session?.user.id).select("username, role, avatar_url, premium_until, created_at").single();
-    setBusy(false);
-    if (error) setMessage(error.code === "23505" ? "Username sudah digunakan." : error.message);
-    else { setProfile(data); setMessage("Profil berhasil diperbarui."); }
+    try {
+      let avatarUrl = editAvatar.trim() || null;
+      if (avatarFile && session?.user.id) {
+        const ext = avatarFile.type === "image/jpeg" ? "jpg" : avatarFile.type === "image/png" ? "png" : "webp";
+        const path = session.user.id + "/" + crypto.randomUUID() + "." + ext;
+        const { error: uploadError } = await supabase.storage.from("profile-avatars").upload(path, avatarFile, { contentType: avatarFile.type, upsert: false });
+        if (uploadError) throw new Error("Foto gagal diunggah. Pastikan migration profile-avatars.sql sudah dijalankan. " + uploadError.message);
+        avatarUrl = supabase.storage.from("profile-avatars").getPublicUrl(path).data.publicUrl;
+      }
+      const { data, error } = await supabase.from("profiles").update({ username: value, avatar_url: avatarUrl, updated_at: new Date().toISOString() }).eq("id", session?.user.id).select("username, role, avatar_url, premium_until, created_at").single();
+      if (error) throw new Error(error.code === "23505" ? "Username sudah digunakan." : error.message);
+      setProfile(data); setEditAvatar(data.avatar_url || ""); setAvatarFile(null); setMessage("Profil berhasil diperbarui.");
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "Profil gagal diperbarui.");
+    } finally { setBusy(false); }
   }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -128,9 +143,11 @@ export default function AccountSystem() {
               <form className="account-profile-form" onSubmit={saveProfile}>
                 <label>Username</label>
                 <div className="account-input"><UserRound size={16}/><input value={editUsername} onChange={e=>setEditUsername(e.target.value)} maxLength={20} minLength={3} required /></div>
-                <label>URL foto profil (opsional)</label>
-                <div className="account-input"><input value={editAvatar} onChange={e=>setEditAvatar(e.target.value)} placeholder="https://..." type="url" /></div>
-                <button className="account-submit" type="submit" disabled={busy}>Simpan Profil</button>
+                <label>Foto profil (opsional, JPG/PNG/WEBP maks. 3 MB)</label>
+                <label className="account-avatar-upload"><Upload size={16}/><span>{avatarFile ? avatarFile.name : "Pilih foto dari perangkat"}</span><input type="file" accept="image/jpeg,image/png,image/webp" onChange={e=>setAvatarFile(e.target.files?.[0] || null)} /></label>
+                <label>Atau gunakan URL foto</label>
+                <div className="account-input"><input value={editAvatar} onChange={e=>{setEditAvatar(e.target.value);setAvatarFile(null);}} placeholder="https://..." type="url" /></div>
+                <button className="account-submit" type="submit" disabled={busy}>{busy ? "Menyimpan..." : "Simpan Profil"}</button>
               </form>
               <small>{session.user.email}</small>
               <button className="account-submit" type="button" onClick={signOut}><LogOut size={16}/> Keluar</button>
