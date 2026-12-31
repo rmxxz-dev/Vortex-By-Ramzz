@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import type { CSSProperties } from "react";
 import { Brain, Hand, Hash, RefreshCw, Swords, Zap } from "lucide-react";
 
 type Mode = "reaction" | "memory" | "math" | "rps" | "tap";
-const cardStyle: React.CSSProperties = { border:"1px solid #ffffff18", borderRadius:14, padding:16, background:"linear-gradient(145deg,#171327,#0e0b18)", color:"#f4efff" };
+const cardStyle: CSSProperties = { border:"1px solid #ffffff18", borderRadius:14, padding:16, background:"linear-gradient(145deg,#171327,#0e0b18)", color:"#f4efff" };
 const buttonStyle: React.CSSProperties = { border:"1px solid #a78bfa55", borderRadius:9, padding:"10px 13px", background:"#7c4dcc", color:"#fff", fontWeight:700, cursor:"pointer" };
 const muted: React.CSSProperties = { color:"#a99fba", fontSize:12, lineHeight:1.6 };
 function shuffled<T,>(items:T[]){const out=[...items];for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]];}return out;}
