@@ -23,7 +23,7 @@ export async function GET(request:NextRequest){
 export async function POST(request:NextRequest){
  const auth=await authUser(request,true);if("error" in auth)return NextResponse.json({error:auth.error},{status:auth.status});
  let body:any;try{body=await request.json()}catch{return NextResponse.json({error:"Data produk tidak valid."},{status:400});}
- const name=String(body.name||"").trim(),category=String(body.category||"").trim(),description=String(body.description||"").trim(),type=String(body.productType||"digital");
+ const name=String(body.name||"").trim(),category=String(body.category||"").trim(),description=String(body.description||"").trim(),type=String(body.product_type||body.productType||"digital");
  const price=Number(body.price),stock=Number(body.stock);
  if(name.length<3||name.length>90||category.length<2||category.length>40||description.length<10||description.length>1500||!Number.isSafeInteger(price)||price<0||price>100000000||!Number.isSafeInteger(stock)||stock<0||stock>100000||!["digital","service"].includes(type))return NextResponse.json({error:"Periksa nama, kategori, deskripsi, harga, stok, dan tipe produk."},{status:400});
  const payload={name,category,description,price,stock,product_type:type,status:body.status==="draft"?"draft":"active",created_by:auth.user.id,updated_at:new Date().toISOString()};
