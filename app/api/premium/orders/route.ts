@@ -4,7 +4,7 @@ import { createClient } from "@supabase/supabase-js";
 export const dynamic = "force-dynamic";
 
 const PLANS: Record<number, number> = { 7: 4000, 30: 8000, 90: 12000, 365: 20000 };
-const METHODS = new Set(["qris", "dana", "gopay"]);
+const METHODS = new Set(["dana", "gopay"]);
 
 async function authorize(request: NextRequest) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -36,7 +36,7 @@ export async function POST(request: NextRequest) {
   const days = Number(payload.packageDays);
   const method = String(payload.paymentMethod || "");
   const proofPath = String(payload.proofPath || "");
-  if (!PLANS[days] || !METHODS.has(method)) return NextResponse.json({ error: "Paket atau metode pembayaran tidak valid." }, { status: 400 });
+  if (!PLANS[days] || !METHODS.has(method)) return NextResponse.json({ error: method === "qris" ? "Pembayaran QRIS belum diaktifkan karena gambar QRIS resmi belum dipasang Owner." : "Paket atau metode pembayaran tidak valid." }, { status: 400 });
   const proofPattern = new RegExp("^" + auth.user.id + "/[0-9a-f-]{36}\\.(jpg|jpeg|png|webp|pdf)$", "i");
   if (!proofPattern.test(proofPath)) return NextResponse.json({ error: "Lokasi bukti pembayaran tidak valid." }, { status: 400 });
 
