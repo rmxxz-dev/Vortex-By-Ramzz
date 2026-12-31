@@ -42,6 +42,8 @@ export async function GET(request: NextRequest) {
     admin.from("profiles").select("id", { count: "exact", head: true }).eq("role", "admin"),
     admin.from("profiles").select("id", { count: "exact", head: true }).eq("role", "member"),
     admin.from("profiles").select("id, username, email, role, created_at").order("created_at", { ascending: false }).limit(8),
+    admin.from("marketplace_orders").select("id", { count: "exact", head: true }),
+    admin.from("premium_orders").select("id", { count: "exact", head: true }).eq("status", "pending"),
   ]);
 
   const queryError = all.error || owners.error || admins.error || members.error || recent.error;
@@ -54,7 +56,8 @@ export async function GET(request: NextRequest) {
       total: all.count ?? 0,
       owners: owners.count ?? 0,
       admins: admins.count ?? 0,
-      members: members.count ?? 0,\n      marketplaceOrders: marketplaceOrders.error ? 0 : marketplaceOrders.count ?? 0,\n      pendingPremium: pendingPremium.error ? 0 : pendingPremium.count ?? 0,
+      members: members.count ?? 0,
+      marketplaceOrders: marketplaceOrders.error ? 0 : marketplaceOrders.count ?? 0,\n      pendingPremium: pendingPremium.error ? 0 : pendingPremium.count ?? 0,
     },
     recentUsers: recent.data ?? [],
   });
