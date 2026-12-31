@@ -96,7 +96,7 @@ export default function OwnerControlPanel() {
       <label className="owner-field">Alasan pemberitahuan<select value={control.reason} onChange={e => setControl(old => ({ ...old, reason: e.target.value }))}><option>Maintenance</option><option>Update</option><option>Perbaikan</option><option>Sedang Ada Gangguan</option></select></label>
       <label className="owner-field">Pesan tambahan (opsional)<textarea rows={3} maxLength={500} value={control.message} onChange={e => setControl(old => ({ ...old, message: e.target.value }))} placeholder="Contoh: Kami sedang meningkatkan performa VORTEX."/></label>
       <button className="owner-save" type="button" onClick={() => void saveControl()} disabled={busy}><Save size={15}/> Simpan pengaturan</button>
-      <p className="owner-help"><AlertTriangle size={14}/> Status tersimpan di Supabase. Pengaturan ini menjadi kontrol operasional; overlay publik perlu dihubungkan pada tahap penerapan halaman maintenance.</p>
+      <p className="owner-help"><AlertTriangle size={14}/> Status tersimpan di Supabase. Saat dinonaktifkan, pengunjung akan melihat halaman pemberitahuan sesuai alasan yang dipilih.</p>
     </section>
     <section className="owner-user-manager">
       <div className="owner-table-title"><div><h3><Users size={18}/> Manajemen pengguna</h3><p>Cari akun dan atur role Owner, Admin, atau Member.</p></div><span>{users.length} DITAMPILKAN</span></div>
