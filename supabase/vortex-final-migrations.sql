@@ -1,8 +1,7 @@
 -- VORTEX FINAL FEATURE MIGRATIONS
--- Run this complete file once in Supabase SQL Editor after schema.sql.
--- Safe to re-run: tables, buckets, indexes and policies use idempotent setup where possible.
--- Keep the existing Owner role in public.profiles; this script does not change user roles.
-
+-- Run this complete file in Supabase SQL Editor after schema.sql.
+-- It does not change any existing account role or Owner assignment.
+-- Safe to re-run: policies are replaced, tables and indexes are created if absent.
 
 -- =========================================
 -- PROFILE AVATARS
@@ -40,6 +39,25 @@ create policy "Public can view VORTEX avatars"
 on storage.objects for select to public
 using (bucket_id = 'profile-avatars');
 
+-- =========================================
+-- PREMIUM HARDENING
+-- =========================================
+-- VORTEX Premium hardening. Run once after premium.sql.
+-- Prevent duplicate pending requests without failing if old duplicate pending orders exist.
+do $vortex$
+begin
+  if not exists (
+    select 1 from public.premium_orders
+    where status = 'pending'
+    group by user_id having count(*) > 1
+  ) then
+    execute 'create unique index if not exists premium_orders_one_pending_per_user on public.premium_orders(user_id) where status = ''pending''';
+  end if;
+end
+$vortex$;
+
+grant usage on schema public to service_role;
+grant all privileges on table public.premium_orders to service_role;
 
 -- =========================================
 -- PREMIUM ORDERS & REVIEW
@@ -64,6 +82,10 @@ create index if not exists premium_orders_user_created_idx
   on public.premium_orders(user_id, created_at desc);
 create index if not exists premium_orders_status_created_idx
   on public.premium_orders(status, created_at desc);
+
+-- One pending Premium payment per member; prevents duplicate concurrent submissions.
+create unique index if not exists premium_orders_one_pending_per_user_idx
+  on public.premium_orders(user_id) where status = 'pending';
 
 alter table public.premium_orders enable row level security;
 drop policy if exists "Users can read their own premium orders" on public.premium_orders;
@@ -166,27 +188,6 @@ $$;
 revoke all on function public.review_vortex_premium_order(uuid,text,uuid) from public, anon, authenticated;
 grant execute on function public.review_vortex_premium_order(uuid,text,uuid) to service_role;
 
-
--- =========================================
--- PREMIUM HARDENING
--- =========================================
--- VORTEX Premium hardening. Run once after premium.sql.
--- Prevent duplicate pending requests even if a member submits twice at the same moment.
-do $
-begin
-  if not exists (
-    select 1 from public.premium_orders
-    where status = 'pending'
-    group by user_id having count(*) > 1
-  ) then
-    execute 'create unique index if not exists premium_orders_one_pending_per_user on public.premium_orders(user_id) where status = ''pending''';
-  end if;
-end $;
-
-grant usage on schema public to service_role;
-grant all privileges on table public.premium_orders to service_role;
-
-
 -- =========================================
 -- ANNOUNCEMENTS
 -- =========================================
@@ -207,7 +208,6 @@ on public.announcements for select to authenticated using (true);
 revoke all on public.announcements from anon, authenticated;
 grant select on public.announcements to authenticated;
 -- Inserts and deletes are performed only by the server after verifying the Owner role.
-
 
 -- =========================================
 -- OWNER CONTROLS & AUDIT LOG
@@ -247,7 +247,6 @@ alter table public.owner_activity_logs enable row level security;
 revoke all on public.owner_activity_logs from anon,authenticated;
 grant all privileges on public.owner_activity_logs to service_role;
 create index if not exists owner_activity_logs_created_idx on public.owner_activity_logs(created_at desc);
-
 
 -- =========================================
 -- MARKETPLACE
