@@ -5,7 +5,7 @@ import { supabase } from "../../lib/supabase/client";
 import type { Session } from "@supabase/supabase-js";
 import { LockKeyhole, Mail, UserRound, LogIn, UserPlus, LogOut, ShieldCheck, Upload } from "lucide-react";
 
-type Mode = "login" | "register" | "forgot";
+type Mode = "login" | "register" | "forgot" | "reset";
 
 export default function AccountSystem() {
   const [mode, setMode] = useState<Mode>("login");
@@ -25,7 +25,7 @@ export default function AccountSystem() {
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => setSession(data.session));
-    const { data } = supabase.auth.onAuthStateChange((_event, next) => setSession(next));
+    const { data } = supabase.auth.onAuthStateChange((event, next) => { setSession(next); if (event === "PASSWORD_RECOVERY") { setMode("reset"); setMessage("Buat password baru untuk akun VORTEX."); } });
     return () => data.subscription.unsubscribe();
   }, []);
 
@@ -77,7 +77,14 @@ export default function AccountSystem() {
     setBusy(true);
     setMessage("");
     try {
-      if (mode === "register") {
+      if (mode === "reset") {
+        if (password.length < 8) throw new Error("Password minimal 8 karakter.");
+        if (password !== confirmPassword) throw new Error("Konfirmasi password belum cocok.");
+        const { error } = await supabase.auth.updateUser({ password });
+        if (error) throw error;
+        setPassword(""); setConfirmPassword(""); setMode("login");
+        setMessage("Password berhasil diperbarui. Silakan login dengan password baru.");
+      } else if (mode === "register") {
         if (password.length < 8) throw new Error("Password minimal 8 karakter.");
         if (password !== confirmPassword) throw new Error("Konfirmasi password belum cocok.");
         if (!/^[a-zA-Z0-9_]{3,20}$/.test(username)) throw new Error("Username 3–20 karakter, hanya huruf, angka, dan garis bawah.");
@@ -170,14 +177,14 @@ export default function AccountSystem() {
                 <button type="button" className={mode === "register" ? "active" : ""} onClick={() => {setMode("register");setMessage("");}}><UserPlus size={15}/> Daftar</button>
               </div>
               <span className="account-kicker">{mode === "login" ? "WELCOME BACK" : mode === "register" ? "JOIN THE COMMUNITY" : "ACCOUNT RECOVERY"}</span>
-              <h3>{mode === "login" ? "Masuk ke VORTEX" : mode === "register" ? "Buat akun baru" : "Pulihkan password"}</h3>
-              <p className="account-subtitle">{mode === "login" ? "Gunakan username atau email dan password." : mode === "register" ? "Isi data berikut untuk memulai." : "Masukkan email yang kamu gunakan saat mendaftar."}</p>
+              <h3>{mode === "login" ? "Masuk ke VORTEX" : mode === "register" ? "Buat akun baru" : mode === "reset" ? "Buat password baru" : "Pulihkan password"}</h3>
+              <p className="account-subtitle">{mode === "login" ? "Gunakan username atau email dan password." : mode === "register" ? "Isi data berikut untuk memulai." : mode === "reset" ? "Gunakan password baru yang kuat dan belum pernah dipakai." : "Masukkan email yang kamu gunakan saat mendaftar."}</p>
               <form onSubmit={submit}>
                 {mode === "register" && <label>Username<div className="account-input"><UserRound size={16}/><input value={username} onChange={e=>setUsername(e.target.value)} placeholder="contoh: ramzz_01" autoComplete="username" required minLength={3} maxLength={20}/></div></label>}
                 {(mode === "register" || mode === "forgot") && <label>Email aktif<div className="account-input"><Mail size={16}/><input type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="nama@email.com" autoComplete="email" required/></div></label>}
                 {mode === "login" && <label>Username atau Email<div className="account-input"><UserRound size={16}/><input value={usernameOrEmail} onChange={e=>setUsernameOrEmail(e.target.value)} placeholder="Username atau email" autoComplete="username" required/></div></label>}
                 {mode !== "forgot" && <label>Password<div className="account-input"><LockKeyhole size={16}/><input type="password" value={password} onChange={e=>setPassword(e.target.value)} placeholder="Minimal 8 karakter" autoComplete={mode === "login" ? "current-password" : "new-password"} required minLength={8}/></div></label>}
-                {mode === "register" && <label>Konfirmasi password<div className="account-input"><LockKeyhole size={16}/><input type="password" value={confirmPassword} onChange={e=>setConfirmPassword(e.target.value)} placeholder="Ulangi password" autoComplete="new-password" required minLength={8}/></div></label>}
+                {(mode === "register" || mode === "reset") && <label>Konfirmasi password<div className="account-input"><LockKeyhole size={16}/><input type="password" value={confirmPassword} onChange={e=>setConfirmPassword(e.target.value)} placeholder="Ulangi password" autoComplete="new-password" required minLength={8}/></div></label>}
                 {mode === "login" && <button className="account-forgot" type="button" onClick={()=>{setMode("forgot");setMessage("");}}>Lupa password?</button>}
                 <button className="account-submit" disabled={busy} type="submit">{busy ? "Memproses..." : mode === "login" ? "Login" : mode === "register" ? "Buat akun" : "Kirim tautan pemulihan"}</button>
               </form>
