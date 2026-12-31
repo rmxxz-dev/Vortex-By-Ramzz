@@ -38,9 +38,9 @@ export async function PATCH(request:NextRequest){
  if(typeof body.id!=="string"||!/^[0-9a-f-]{36}$/i.test(body.id))return NextResponse.json({error:"ID produk tidak valid."},{status:400});
  const allowed:any={updated_at:new Date().toISOString()};
  if(typeof body.status==="string"&&["active","draft","archived"].includes(body.status))allowed.status=body.status;
- if(typeof body.name==="string")allowed.name=body.name.trim().slice(0,90);
- if(typeof body.price==="number"&&Number.isSafeInteger(body.price)&&body.price>=0)allowed.price=body.price;
- if(typeof body.stock==="number"&&Number.isSafeInteger(body.stock)&&body.stock>=0)allowed.stock=body.stock;
+ if(typeof body.name==="string"){const name=body.name.trim();if(name.length<3||name.length>90)return NextResponse.json({error:"Nama produk harus 3–90 karakter."},{status:400});allowed.name=name;}
+ if(typeof body.price==="number"&&Number.isSafeInteger(body.price)&&body.price>=0&&body.price<=100000000)allowed.price=body.price;
+ if(typeof body.stock==="number"&&Number.isSafeInteger(body.stock)&&body.stock>=0&&body.stock<=100000)allowed.stock=body.stock;
  const {data,error}=await auth.admin.from("marketplace_products").update(allowed).eq("id",body.id).select("*").maybeSingle();
  if(error||!data)return NextResponse.json({error:"Produk gagal diperbarui."},{status:400});
  return NextResponse.json({product:data});
